@@ -45,6 +45,9 @@ GROUPS = (
     ("domain", vocab.VOCAB_DOMAINS),
     ("email", vocab.VOCAB_EMAILS),
     ("private_ip", vocab.VOCAB_IPS),
+    ("person_name", vocab.VOCAB_PERSON_NAMES),
+    ("company_name", vocab.VOCAB_COMPANY_NAMES),
+    ("resource_name", vocab.VOCAB_RESOURCE_NAMES),
 )
 
 
@@ -90,11 +93,23 @@ class VocabTest(unittest.TestCase):
                         (judgment.CONFIRM, judgment.REASON_EMAIL),
                     )
 
+    def test_reserved_words_match_the_judgment_constant(self):
+        # 語彙の予約語は、判定が持つ一覧（1 か所）と同じである
+        self.assertEqual(
+            {
+                "person": vocab.VOCAB_PERSON_NAMES,
+                "company": vocab.VOCAB_COMPANY_NAMES,
+                "resource": vocab.VOCAB_RESOURCE_NAMES,
+            },
+            judgment.RESERVED_WORDS,
+        )
+
     def test_reserved_constants_are_restored_after_no_reserved(self):
         before = (
             judgment.RESERVED_DOMAINS,
             judgment.RESERVED_TLDS,
             judgment.RESERVED_NETWORKS,
+            judgment.RESERVED_WORDS,
         )
         with vocab.no_reserved():
             self.assertEqual(
@@ -102,14 +117,16 @@ class VocabTest(unittest.TestCase):
                     judgment.RESERVED_DOMAINS,
                     judgment.RESERVED_TLDS,
                     judgment.RESERVED_NETWORKS,
+                    judgment.RESERVED_WORDS,
                 ),
-                ((), (), ()),
+                ((), (), (), {}),
             )
         self.assertEqual(
             (
                 judgment.RESERVED_DOMAINS,
                 judgment.RESERVED_TLDS,
                 judgment.RESERVED_NETWORKS,
+                judgment.RESERVED_WORDS,
             ),
             before,
         )
@@ -134,12 +151,13 @@ class RunnerTest(unittest.TestCase):
                 f"sys.path.insert(0, {str(_SCRIPTS_DIR)!r})\n"
                 "import judgment\n"
                 "print(json.dumps([bool(judgment.RESERVED_DOMAINS), bool(judgment.RESERVED_TLDS),"
-                " bool(judgment.RESERVED_NETWORKS), sys.argv[1:]]))\n",
+                " bool(judgment.RESERVED_NETWORKS), bool(judgment.RESERVED_WORDS),"
+                " sys.argv[1:]]))\n",
                 encoding="utf-8",
             )
             for no_reserved, expected in (
-                (True, [False, False, False]),
-                (False, [True, True, True]),
+                (True, [False, False, False, False]),
+                (False, [True, True, True, True]),
             ):
                 with self.subTest(no_reserved=no_reserved):
                     completed = subprocess.run(

@@ -1,0 +1,733 @@
+{
+  "documents": [
+    {
+      "applied_hash": "4a8522a2cb7b49f344f1e26ef422ea709f66558f5d950e1974ba46d5c3ea839f",
+      "doc_link_id": "DLID-bffpsqgj3k4d"
+    },
+    {
+      "applied_hash": "72c3916f4a84b49e964e31ab1ed539c2de00c9d3469850716dc9bb5284721e68",
+      "doc_link_id": "DLID-sg19ekas7sf3"
+    },
+    {
+      "applied_hash": "9be3e13601846d0ea9cc5e02166a3d226497196dafa36907d3017152732caf0d",
+      "doc_link_id": "DLID-500vtqdxsnvj"
+    },
+    {
+      "applied_hash": "ed2596b2ecbce11cc9ff6042750968e6171334084493eef87ee3e4a9163397e2",
+      "doc_link_id": "DLID-d2xg03hvdvns"
+    }
+  ],
+  "last_checks": [
+    {
+      "checked_at": "2026-11-24T09:27:51+00:00",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "result": "success"
+    },
+    {
+      "checked_at": "2026-11-24T09:27:51+00:00",
+      "doc_link_id": "DLID-bffpsqgj3k4d",
+      "result": "success"
+    },
+    {
+      "checked_at": "2026-11-24T09:27:51+00:00",
+      "doc_link_id": "DLID-d2xg03hvdvns",
+      "result": "success"
+    },
+    {
+      "checked_at": "2026-11-24T09:27:51+00:00",
+      "doc_link_id": "DLID-sg19ekas7sf3",
+      "result": "success"
+    }
+  ],
+  "references": [
+    {
+      "check": {
+        "checked_at": "2026-11-24T09:27:51+00:00",
+        "found_path": "docs/specs/secret-linter/requirements/REQ-032_secret-linter.md",
+        "result": "match",
+        "scope": "docs/specs/secret-linter/requirements"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_content_hash": "ed2596b2ecbc",
+      "recorded_path": "../requirements/REQ-032_secret-linter.md",
+      "source_doc_id": "DLID-500vtqdxsnvj",
+      "source_section_id": null,
+      "target_doc_id": "DLID-d2xg03hvdvns",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "checked_at": "2026-11-24T09:27:51+00:00",
+        "found_path": "linter/docs/sensitive_information_spec.md",
+        "result": "match",
+        "scope": "linter/docs"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_content_hash": "4a8522a2cb7b",
+      "recorded_path": "../../../../linter/docs/sensitive_information_spec.md",
+      "source_doc_id": "DLID-d2xg03hvdvns",
+      "source_section_id": null,
+      "target_doc_id": "DLID-bffpsqgj3k4d",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "checked_at": "2026-11-24T09:27:51+00:00",
+        "found_path": "linter/docs/sensitive_information_spec.md",
+        "result": "match",
+        "scope": "linter/docs"
+      },
+      "kind": "document",
+      "position": 1,
+      "recorded_content_hash": "4a8522a2cb7b",
+      "recorded_path": "../../../../linter/docs/sensitive_information_spec.md",
+      "source_doc_id": "DLID-500vtqdxsnvj",
+      "source_section_id": null,
+      "target_doc_id": "DLID-bffpsqgj3k4d",
+      "target_section_id": null
+    }
+  ],
+  "reverse_references": [
+    {
+      "source_doc_id": "DLID-500vtqdxsnvj",
+      "source_section_id": null,
+      "target_doc_id": "DLID-bffpsqgj3k4d",
+      "target_section_id": null
+    },
+    {
+      "source_doc_id": "DLID-500vtqdxsnvj",
+      "source_section_id": null,
+      "target_doc_id": "DLID-d2xg03hvdvns",
+      "target_section_id": null
+    },
+    {
+      "source_doc_id": "DLID-d2xg03hvdvns",
+      "source_section_id": null,
+      "target_doc_id": "DLID-bffpsqgj3k4d",
+      "target_section_id": null
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "0bc6ad6373822d4e103d44fc9dde0499a6fef28512cbca8751bdd79d3ea3c59d",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "シナリオ表",
+      "position": 3,
+      "section_id": "DLID-mwnchw2px61r"
+    },
+    {
+      "content_hash": "0cc297dd996e4c520909ea874fa59ec6d0b934352bb41f74ff9bb309e44a241f",
+      "doc_link_id": "DLID-d2xg03hvdvns",
+      "heading": "前提条件",
+      "position": 3,
+      "section_id": "DLID-zcdqq17jkxtn"
+    },
+    {
+      "content_hash": "1d5c3724a71ef577ce428b01bad5443bb558adffd1603d5debd0b4eb8b4de50f",
+      "doc_link_id": "DLID-d2xg03hvdvns",
+      "heading": "FNC-3003: 機密判定と利用者への確認",
+      "position": 7,
+      "section_id": "DLID-92nknaahr4dr"
+    },
+    {
+      "content_hash": "2376fd3085083e4ace53c9ea477c01d2c215d13885d5a998094a4cfacbed440f",
+      "doc_link_id": "DLID-d2xg03hvdvns",
+      "heading": "エラーケース",
+      "position": 12,
+      "section_id": "DLID-47y5z5z3aare"
+    },
+    {
+      "content_hash": "260400e348fbb584a9a2e767a0679776cc18d4175d5b083532d4ae0fee7f9a06",
+      "doc_link_id": "DLID-bffpsqgj3k4d",
+      "heading": "3. 許容される書き方",
+      "position": 5,
+      "section_id": "DLID-wc7a8321d7hd"
+    },
+    {
+      "content_hash": "285652c4b780360e54c01d80b762f06d35d6be21f04ba5fd11a34986e91bf133",
+      "doc_link_id": "DLID-d2xg03hvdvns",
+      "heading": "FNC-3007: 起動と結果の返却",
+      "position": 10,
+      "section_id": "DLID-1vmv2pkprcba"
+    },
+    {
+      "content_hash": "2d07abf2456e230778ebc7d79edac3cf060368316a9890add52001de17f552fc",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "機密判定（J-1）",
+      "position": 28,
+      "section_id": "DLID-mnsersk811xh"
+    },
+    {
+      "content_hash": "32f3ba3d5a9f95018d4ba4b482b7d5e90cde681a26c409074420d37b908bd2da",
+      "doc_link_id": "DLID-bffpsqgj3k4d",
+      "heading": "テスト・例示用の予約語",
+      "position": 16,
+      "section_id": "DLID-xf9dd5nb56e1"
+    },
+    {
+      "content_hash": "3c744dae42a965c39a3af9f859198490d13ee993361841e8f7657479a9d0a857",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "モジュール表",
+      "position": 12,
+      "section_id": "DLID-x05g40ecynxx"
+    },
+    {
+      "content_hash": "3e06fe5877c631b6ad5914c6bdfec97317846ee61ca0332ab526204d48f5ea39",
+      "doc_link_id": "DLID-bffpsqgj3k4d",
+      "heading": "2.1 認証・認可の秘密",
+      "position": 3,
+      "section_id": "DLID-c9by5agsn205"
+    },
+    {
+      "content_hash": "413b99aef79d928480f6a663eff5ebe2e739a4ccc58e9f4b37995fe6b4987a8a",
+      "doc_link_id": "DLID-bffpsqgj3k4d",
+      "heading": "5.2 抑制マーカー",
+      "position": 9,
+      "section_id": "DLID-0gks9qqw516m"
+    },
+    {
+      "content_hash": "4a208ca6d2c7d4b12804001b56e9e3462c6fc9670ab56229c1c4a7547a53ec48",
+      "doc_link_id": "DLID-sg19ekas7sf3",
+      "heading": "未確定事項",
+      "position": 10,
+      "section_id": "DLID-4bf3em7rq75e"
+    },
+    {
+      "content_hash": "4a49c453be015357461017a4bb11376838f21febabbe0d7dc02424e8ea7264a9",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "既存の実装・設計との照合",
+      "position": 14,
+      "section_id": "DLID-a43zng5n8sn0"
+    },
+    {
+      "content_hash": "4f2639df6e53091497b0700f70606a31a1116889834138296fe554a6cd5218d3",
+      "doc_link_id": "DLID-bffpsqgj3k4d",
+      "heading": "2. 含めてはならないもの",
+      "position": 2,
+      "section_id": "DLID-9fhgzjmzc6fn"
+    },
+    {
+      "content_hash": "50ef39ca24d221799ae3d39671829c02f951bd905213b18ea4bec80bb9c5f652",
+      "doc_link_id": "DLID-bffpsqgj3k4d",
+      "heading": "2.2 秘密ではないが公開すると危険なもの",
+      "position": 4,
+      "section_id": "DLID-devzj8zfaymb"
+    },
+    {
+      "content_hash": "53a5244c2ae69e47285db7a8bb0ad27e03ad5436e06b823fd7a62a7a5eefb935",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "詳細なアルゴリズム",
+      "position": 25,
+      "section_id": "DLID-wec1azdzm9bq"
+    },
+    {
+      "content_hash": "588a0c0f32bc062188f04d52a9ed4ed861bde0c2c75a6e90313ec0825f751eea",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "リストのファイル",
+      "position": 23,
+      "section_id": "DLID-dhrzd3s5v79b"
+    },
+    {
+      "content_hash": "5b98166cb8ab72a7bc55ef115a4414388899a90cce7796419ce4fff94041ba16",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "利用ライブラリ",
+      "position": 31,
+      "section_id": "DLID-qpwwka5gtwgn"
+    },
+    {
+      "content_hash": "5bd4943885f1257b8edbcb48aae6f6924608c08a1d2fc269453fe09c9866a5ca",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "SKILL が呼ぶ順序",
+      "position": 20,
+      "section_id": "DLID-tf8dkgdfnp3y"
+    },
+    {
+      "content_hash": "5f04952c6b2eb570fc866c5baa98f16b82848c507750d4bb570322875d04d62b",
+      "doc_link_id": "DLID-d2xg03hvdvns",
+      "heading": "用語",
+      "position": 2,
+      "section_id": "DLID-z1g8mf9j7eqe"
+    },
+    {
+      "content_hash": "64eb4bf82030fc55a6dc7ca5a4a060cf0f6a7acc3eb177dc32f51cbb1a390d1f",
+      "doc_link_id": "DLID-bffpsqgj3k4d",
+      "heading": "7.3 文書用の予約値",
+      "position": 15,
+      "section_id": "DLID-rz0pnmb8rn5r"
+    },
+    {
+      "content_hash": "66a65b0e3fe89b1f41220e10febc82080faa8a4689b24b77196ec03845a29275",
+      "doc_link_id": "DLID-sg19ekas7sf3",
+      "heading": "概要",
+      "position": 1,
+      "section_id": "DLID-r6n4j0gd4h21"
+    },
+    {
+      "content_hash": "695ead45647ad12b9e7aeea5b648337b93d59de1128eea4218e8d2be981ecb19",
+      "doc_link_id": "DLID-bffpsqgj3k4d",
+      "heading": "8.1 利用者の回答とリストへの記録",
+      "position": 18,
+      "section_id": "DLID-vf2dz5tmbnpv"
+    },
+    {
+      "content_hash": "69fbafbb6b03ddac24063bc62bf2e0a0fe644559ac997cea03f732b79e9d7f0b",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "手段の決定",
+      "position": 18,
+      "section_id": "DLID-3jxws0m0seec"
+    },
+    {
+      "content_hash": "6b05c25b8ddac981ceb109fc8c4a581d84d0c79798f70bd6a2dfae2a8fd59c38",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "パターン検出（P-1）",
+      "position": 27,
+      "section_id": "DLID-x3kv9zpf52n6"
+    },
+    {
+      "content_hash": "6dd016fa419e2101f2f1e27707c63e4442f4cd24745450153c6491bb0ec37ed3",
+      "doc_link_id": "DLID-bffpsqgj3k4d",
+      "heading": "5.3 検出した値を示す相手 [MANDATORY]",
+      "position": 10,
+      "section_id": "DLID-k8yqbnnn9dxm"
+    },
+    {
+      "content_hash": "6e9d9373906ad2d41978222af2bc1ceb5796bbcfaa147788555df275fe8139a0",
+      "doc_link_id": "DLID-bffpsqgj3k4d",
+      "heading": "5. 検出方式",
+      "position": 7,
+      "section_id": "DLID-rzyg25scn12x"
+    },
+    {
+      "content_hash": "6eb89e461de985950c57b9f910d35842a85351b8316bb357ff9ec846911a869b",
+      "doc_link_id": "DLID-d2xg03hvdvns",
+      "heading": "FNC-3002: パターンによる検出と、利用者が起動する AI による検出",
+      "position": 6,
+      "section_id": "DLID-c1pfvy150eg6"
+    },
+    {
+      "content_hash": "70cdbc9ae5b52b0dd3e47ac8c778ae874ca4326b5a6cc65913764a7d45ed6f1f",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "AI 検出の入出力",
+      "position": 24,
+      "section_id": "DLID-j43fzq0v7127"
+    },
+    {
+      "content_hash": "71df2e071bba1c249bc7709ebe1cc481de8a4872f4d56100b8ca4a65597d0374",
+      "doc_link_id": "DLID-d2xg03hvdvns",
+      "heading": "REQ-032 secret-linter（機密情報の検査）要件定義書",
+      "position": 0,
+      "section_id": "DLID-jnce2dy43rny"
+    },
+    {
+      "content_hash": "7341442f553ef5a2ba0653b1d8837fe97bafb8bc68c0dd8a7c62c579cf2aece1",
+      "doc_link_id": "DLID-bffpsqgj3k4d",
+      "heading": "5.1 構成",
+      "position": 8,
+      "section_id": "DLID-cb1myqw47qj4"
+    },
+    {
+      "content_hash": "7708a0f666bae5ce2d7ada216069bb3178fa4e4b79163fedb1442b6ea84e8802",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "DES-087 secret-linter（機密情報の検査）設計書",
+      "position": 0,
+      "section_id": "DLID-ray9gash404s"
+    },
+    {
+      "content_hash": "7a00478784d9f3a94be15064651751cd9fdb882876cde658a64cc58397983560",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "クラス定義",
+      "position": 5,
+      "section_id": "DLID-wd4y582b8nxm"
+    },
+    {
+      "content_hash": "7a8b99bc83d1b972cec3104f6a8915ac4e00260d8bef8334b6eefbc47d089af2",
+      "doc_link_id": "DLID-sg19ekas7sf3",
+      "heading": "要件一覧",
+      "position": 3,
+      "section_id": "DLID-efeym9bqvxfq"
+    },
+    {
+      "content_hash": "7c8b3130bcace71058cb0ce3e16248e76d06849c49a181fce622bb7c35a2472b",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "作業領域の中身",
+      "position": 22,
+      "section_id": "DLID-z1kttahnnhmh"
+    },
+    {
+      "content_hash": "801b8fae852c8186ea3ab5417300b8590d42e015ae2c60f171719f8e4fe375a4",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "未確定事項",
+      "position": 34,
+      "section_id": "DLID-k470n9kjvktt"
+    },
+    {
+      "content_hash": "80827d8e35329781438ec35e7499890832d650d904db716e76c905546adcd428",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "対象解決（T-1）",
+      "position": 26,
+      "section_id": "DLID-nbmns2wzx8mw"
+    },
+    {
+      "content_hash": "827e5473013ecc19382d975d3a6b9090c79634c49a7877532761567a4b09fe8a",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "動作の原理",
+      "position": 32,
+      "section_id": "DLID-mh20t8tepkqw"
+    },
+    {
+      "content_hash": "829d95404475a703df62434a3dc6ce86ba7d9e220c3fd174f00d1ff058fcb414",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "スクリプトの契約",
+      "position": 19,
+      "section_id": "DLID-jrdsx090ry47"
+    },
+    {
+      "content_hash": "8347112275ae63e4ac089b4d722491087402474fccef722f719e2a4cf60ec421",
+      "doc_link_id": "DLID-bffpsqgj3k4d",
+      "heading": "8.2 リストの一致方法",
+      "position": 19,
+      "section_id": "DLID-tt99sjc1n6x7"
+    },
+    {
+      "content_hash": "85965271c9c3b0cbccd30bf1c7230b3298de7b3206d71e9a41b179b8820e6485",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "AI による検出（SC-05・06）",
+      "position": 9,
+      "section_id": "DLID-krx1ajhxpvyq"
+    },
+    {
+      "content_hash": "92975eab6dcde43756902f78c8fba97ae31d391413aa0a45d7347db65212c051",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "チェック項目の結果",
+      "position": 37,
+      "section_id": "DLID-wn05x98zy0y9"
+    },
+    {
+      "content_hash": "9337514c1d88354d64f8e9be10a9b3ddcff17dcc0fc839f644ebcab05f300b7a",
+      "doc_link_id": "DLID-bffpsqgj3k4d",
+      "heading": "1. 前提 — 混入は「消せば済む」問題ではない",
+      "position": 1,
+      "section_id": "DLID-n55prpgd42k9"
+    },
+    {
+      "content_hash": "951486feb91aa6cddc2ea8697e76a0262ce3fcfbaf23ad6770c06a4a2f7e9ca4",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "見つけたものと判断",
+      "position": 15,
+      "section_id": "DLID-rpbz8kk691zx"
+    },
+    {
+      "content_hash": "9521bcf342d5a684e6cc169edd3071072eb3c226f6db4eec4d8676a95de58978",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "追跡表",
+      "position": 36,
+      "section_id": "DLID-n7g564e5s4r0"
+    },
+    {
+      "content_hash": "96703d583b80b96eeea17b8d8dd2cdc0c6711ab2697381a30034cfee70fb5cd7",
+      "doc_link_id": "DLID-sg19ekas7sf3",
+      "heading": "前提条件",
+      "position": 2,
+      "section_id": "DLID-xp6v9rcjw1n0"
+    },
+    {
+      "content_hash": "972d459c5bcc223b943075d4729f8b286b712a16ffea57e91c86414c668bb253",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "整合性の確認",
+      "position": 35,
+      "section_id": "DLID-h4k11dbqf9fk"
+    },
+    {
+      "content_hash": "975e5f6d84a77e3df1b54cccef4c93b7166c822a15ac210c59faee4e4c377a5f",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "入力で決まっていること",
+      "position": 2,
+      "section_id": "DLID-67dc785t04jn"
+    },
+    {
+      "content_hash": "a16d8c8fb861e4880ae6b07d920883306aaf83340c4db2f551386ad0075a6a84",
+      "doc_link_id": "DLID-bffpsqgj3k4d",
+      "heading": "7.2 種別ごとの区分",
+      "position": 14,
+      "section_id": "DLID-y5svfj7tzpws"
+    },
+    {
+      "content_hash": "a1a00728560d0bacc0fed48de0a62002282e35f505cb7c8e4510c9d5babd3852",
+      "doc_link_id": "DLID-d2xg03hvdvns",
+      "heading": "表示要件",
+      "position": 11,
+      "section_id": "DLID-jv76d3xnn29g"
+    },
+    {
+      "content_hash": "a3f9894476d8ca25ed16baa9b31019d41448508da276d4465d43fc666c463cb2",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "クラス図",
+      "position": 6,
+      "section_id": "DLID-61af4ghdnc50"
+    },
+    {
+      "content_hash": "a66b3c08d28ec539d8d8d905043cf86eb2fdc2c12e8487048628b134f67278cf",
+      "doc_link_id": "DLID-d2xg03hvdvns",
+      "heading": "FNC-3001: 対象の指定",
+      "position": 5,
+      "section_id": "DLID-zq4e2wse6608"
+    },
+    {
+      "content_hash": "a804dbf211ee25d4349de049217916728542358f5c9d897410cf76457e4ffa6e",
+      "doc_link_id": "DLID-bffpsqgj3k4d",
+      "heading": "機密の名前リスト",
+      "position": 20,
+      "section_id": "DLID-q5tn94wjwvjh"
+    },
+    {
+      "content_hash": "aab844f9ccc6345a419e8ce98debb94bd8d7556f1019065beb8c2f4ce9af2d7b",
+      "doc_link_id": "DLID-bffpsqgj3k4d",
+      "heading": "8. 2 つのリスト",
+      "position": 17,
+      "section_id": "DLID-bg1vtxv83sr4"
+    },
+    {
+      "content_hash": "abc28fb3352c44f92375683c16081f3ddf928f043dacfecfce9ac57b4218a588",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "共有データ定義",
+      "position": 11,
+      "section_id": "DLID-x22e23bbpv30"
+    },
+    {
+      "content_hash": "b1f03139a5da52f49a1e2d82db1a548434c27c87f111a0ad1c4b807c0d22aa72",
+      "doc_link_id": "DLID-sg19ekas7sf3",
+      "heading": "FNC-001 予約語の定義",
+      "position": 4,
+      "section_id": "DLID-p3k784asjwwy"
+    },
+    {
+      "content_hash": "b5cc5270db7f174f26ec73efd156858ad80a152e50d3768f240472875b144fac",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "要確認の確認とリストへの追記（SC-08・09）",
+      "position": 10,
+      "section_id": "DLID-gbpcm8v2v3ya"
+    },
+    {
+      "content_hash": "ba66164713fedf974d649dd31736ede4c2c754ed7a7b61886ef4ba2d073f2203",
+      "doc_link_id": "DLID-sg19ekas7sf3",
+      "heading": "FNC-005 規律を伝える SKILL",
+      "position": 7,
+      "section_id": "DLID-ga20qkx10xh8"
+    },
+    {
+      "content_hash": "bbac2be75d182e5b2b746bdf9eaf0d4a642bac5da8330e9beb818c939eb5f05a",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "検査の流れ（SC-01・02・03・04・07・13・14・15・16）",
+      "position": 8,
+      "section_id": "DLID-cemq4gk2jwmg"
+    },
+    {
+      "content_hash": "bc88f9b3d8d5e9abb552ae6506a3eca8a65f9e06aa10db8cabed10b5854f1778",
+      "doc_link_id": "DLID-d2xg03hvdvns",
+      "heading": "対象外",
+      "position": 13,
+      "section_id": "DLID-rw2q7rycqf0k"
+    },
+    {
+      "content_hash": "c1e27d7c4fffce59f0a6106cf1608bf4ea8af5a7b6dc5a0a64cc3fa756b71fb8",
+      "doc_link_id": "DLID-bffpsqgj3k4d",
+      "heading": "7.1 判定の順序",
+      "position": 13,
+      "section_id": "DLID-2mdjs67eg9z5"
+    },
+    {
+      "content_hash": "c52a7acbfb113a772d94dd7aa1298f049cb76649928c579da2d4e5905bf12379",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "シーケンス図",
+      "position": 7,
+      "section_id": "DLID-jjs1cgqp132t"
+    },
+    {
+      "content_hash": "c5ffb29436f25d6e7163ce98b8e12e8fe250042f9dc30eee6d1854f77c299c16",
+      "doc_link_id": "DLID-d2xg03hvdvns",
+      "heading": "概要",
+      "position": 1,
+      "section_id": "DLID-2bt4ygsc5rxc"
+    },
+    {
+      "content_hash": "c818fc62829ed7bb8a7f9391fb35edbc8da41a1c5927c9f491797252b26d892b",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "上流の設計",
+      "position": 4,
+      "section_id": "DLID-2kqkmhafjy4a"
+    },
+    {
+      "content_hash": "c850225418b67e79e9f6dcf97d7521e74179d93c5dfb980eba2112e25cd0dbb4",
+      "doc_link_id": "DLID-bffpsqgj3k4d",
+      "heading": "機密情報の混入防止",
+      "position": 0,
+      "section_id": "DLID-3jkzn81z7cr7"
+    },
+    {
+      "content_hash": "ceca319f132804cafe185989c5f52dff1791596ab9ea86f14054248cd990452a",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "テスト",
+      "position": 33,
+      "section_id": "DLID-bgrceyf8wq00"
+    },
+    {
+      "content_hash": "cf81130e4361dc2f061385f0d1b6c6fb39fe744021fbe3fc4cef71708cea18c6",
+      "doc_link_id": "DLID-sg19ekas7sf3",
+      "heading": "成功の定義",
+      "position": 8,
+      "section_id": "DLID-fz20tzn15jdg"
+    },
+    {
+      "content_hash": "cfb375913320a0dfecbfbe481a86a951c574836d0c7ccc41f3c5d25e0ff2a335",
+      "doc_link_id": "DLID-d2xg03hvdvns",
+      "heading": "未確定事項",
+      "position": 14,
+      "section_id": "DLID-s8y8a3x6antm"
+    },
+    {
+      "content_hash": "d54d4cbfac4c439eba98829648cd068e6f4aaf63ee230a452a510e267a4f2905",
+      "doc_link_id": "DLID-d2xg03hvdvns",
+      "heading": "FNC-3005: 確認の主体",
+      "position": 9,
+      "section_id": "DLID-1v8z988q35qh"
+    },
+    {
+      "content_hash": "d8ed8d1e8e775841cf023f6676c45632fc17f70b4118753883d71def60b7217f",
+      "doc_link_id": "DLID-bffpsqgj3k4d",
+      "heading": "7. 機密判定",
+      "position": 12,
+      "section_id": "DLID-ky3mh1nbqrqt"
+    },
+    {
+      "content_hash": "dab863e19a8985ec024b0336281523d8a2d0aa4128a8fcc3b1f1a9eff3401988",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "概要",
+      "position": 1,
+      "section_id": "DLID-zpdg0gft6hqy"
+    },
+    {
+      "content_hash": "dad76280ae6769f98c5c480df148e347096d5ca4d9cd8674d7aad105f1f89885",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "構造の定義",
+      "position": 21,
+      "section_id": "DLID-fj8gdkry6xp0"
+    },
+    {
+      "content_hash": "e51c13937d206ad0d07facb486ab8dd5aeb913e403e831c36b41d691390e90e8",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "型の判定",
+      "position": 16,
+      "section_id": "DLID-5zvr3ewx3t4x"
+    },
+    {
+      "content_hash": "e53b358a4c0514e34cd19f1495394eae4c40716838204e0f55ed64f5db9c077c",
+      "doc_link_id": "DLID-bffpsqgj3k4d",
+      "heading": "4. 実在の値を模した例示",
+      "position": 6,
+      "section_id": "DLID-ryz8sy6xgyec"
+    },
+    {
+      "content_hash": "e5ef71ae7b244963db2d42e0f7cec00da3252a7c2731e577f3a7aaaacf14a82d",
+      "doc_link_id": "DLID-sg19ekas7sf3",
+      "heading": "FNC-003 置き換えの助言",
+      "position": 6,
+      "section_id": "DLID-2rkb5hhtrszx"
+    },
+    {
+      "content_hash": "e7245d9e399821724347d79a8154914d0dfb6a5728b942670ac8f9d774ebc0e5",
+      "doc_link_id": "DLID-sg19ekas7sf3",
+      "heading": "型の判定",
+      "position": 9,
+      "section_id": "DLID-6fd6am1e9pn8"
+    },
+    {
+      "content_hash": "e88bba4fb45736ee522aff91f0871ed563b6058df1910997b6536e7f8cfb2e39",
+      "doc_link_id": "DLID-bffpsqgj3k4d",
+      "heading": "許可リスト",
+      "position": 21,
+      "section_id": "DLID-4535jttapsx4"
+    },
+    {
+      "content_hash": "eb967a6226dfa4b6ba23c9f54e26b42ae3d01a067411bfb2eecbac10951a3b14",
+      "doc_link_id": "DLID-d2xg03hvdvns",
+      "heading": "要件一覧",
+      "position": 4,
+      "section_id": "DLID-96dyxd44n98f"
+    },
+    {
+      "content_hash": "ecedc8d0230928a86f3b9d416046689a5f63a8b4c960fd222157a980b239f019",
+      "doc_link_id": "DLID-sg19ekas7sf3",
+      "heading": "REQ-033 テスト・例示の値の扱い 要件定義書",
+      "position": 0,
+      "section_id": "DLID-rnxvg083wh6a"
+    },
+    {
+      "content_hash": "edcd2c19216719b2fcf946da2c54f919067bd77464d586a682e7e9cd92481b63",
+      "doc_link_id": "DLID-bffpsqgj3k4d",
+      "heading": "6. 重大度カタログ",
+      "position": 11,
+      "section_id": "DLID-rz2w6my788da"
+    },
+    {
+      "content_hash": "f01f01d9ed38ada994f113f69ba115b8b5e229c4c75af006884a64c298488040",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "テスト・例示の値の案内（`guide-sample-value`）",
+      "position": 30,
+      "section_id": "DLID-1c6rzrqr04r4"
+    },
+    {
+      "content_hash": "f0cd81088aa4f6b92ef8b9d4015edc8f65ffea03f74b49ddf9b9329232c78eb6",
+      "doc_link_id": "DLID-sg19ekas7sf3",
+      "heading": "FNC-002 予約語の通過",
+      "position": 5,
+      "section_id": "DLID-5tv3wdx4yy19"
+    },
+    {
+      "content_hash": "f19c24e3f7bcac4c074153bacd7b5d4a24aa425d1f796697a145c67d8e773d23",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "結果提示（R-1）",
+      "position": 29,
+      "section_id": "DLID-g3j4950hftdf"
+    },
+    {
+      "content_hash": "f4dab28a32380289437780a952d4db6c805a5e4c87c1a4896672e787ab2c7b38",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "詳細設計",
+      "position": 17,
+      "section_id": "DLID-cbgetxzkqhhy"
+    },
+    {
+      "content_hash": "f82fba849a1d881c690bacd931a22a7d4eb0378f01fde6a9d26b26c7e2c00792",
+      "doc_link_id": "DLID-500vtqdxsnvj",
+      "heading": "AI の契約（A-1・A-2）",
+      "position": 13,
+      "section_id": "DLID-8vveyv87pp4m"
+    },
+    {
+      "content_hash": "fc0b995167fb6e63bcc64bd8658e5da6fa18bf07b31c088740237f6aab6ebe27",
+      "doc_link_id": "DLID-d2xg03hvdvns",
+      "heading": "FNC-3004: 2 つのリスト",
+      "position": 8,
+      "section_id": "DLID-eazt52a6nbmf"
+    }
+  ],
+  "target_spec": {
+    "dirs": [
+      "docs/specs/**/adr",
+      "docs/specs/**/design",
+      "docs/specs/**/plan",
+      "docs/specs/**/requirements",
+      "linter/docs/**"
+    ],
+    "exclude": [
+      "plan"
+    ],
+    "key": "specs",
+    "mode": "targets",
+    "paths": []
+  },
+  "toc_key": "specs",
+  "version": 1
+}

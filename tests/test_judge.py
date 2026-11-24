@@ -147,6 +147,23 @@ class JudgeTestCase(unittest.TestCase):
     def judge(self, inspection_id, *extra):
         return self.run_judge(inspection_id, "--project-root", str(self.root), *extra)
 
+    def judge_production(self, inspection_id):
+        """予約値・予約語の定数を空にせず（本番の設定で）``judge.py`` を走らせる。"""
+        completed = subprocess.run(
+            vocab.argv(
+                SCRIPT,
+                inspection_id,
+                "--project-root",
+                str(self.root),
+                no_reserved=False,
+            ),
+            capture_output=True,
+            text=True,
+            env=self.env(),
+        )
+        payload = json.loads(completed.stdout) if completed.stdout.strip() else None
+        return completed.returncode, payload
+
     def write_list(self, path, text):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
@@ -218,6 +235,33 @@ class SuccessTest(JudgeTestCase):
             self.make_workspace([pattern_candidate("P0001", "domain", PASS_HOST)])
         )
         self.assertEqual((code, payload["class"], payload["confirm"]), (0, "pass", []))
+
+    def test_reserved_words_pass_in_production_and_confirm_without_the_constants(self):
+        # テスト・例示用の予約語（人名・会社名・リソース名）は、本番の設定で通過し、一覧を空にすると要確認になる
+        candidates = [
+            pattern_candidate(f"P000{n}", kind, value, line=n)
+            for n, (kind, value) in enumerate(
+                [
+                    ("person_name", vocab.VOCAB_PERSON_NAMES[0]),
+                    ("company_name", vocab.VOCAB_COMPANY_NAMES[1]),
+                    ("resource_name", vocab.VOCAB_RESOURCE_NAMES[0]),
+                    # 会社名の検出が文末の「.」まで含めて拾う形
+                    ("company_hint", vocab.VOCAB_COMPANY_NAMES[2] + "."),
+                ],
+                start=1,
+            )
+        ]
+        inspection_id = self.make_workspace(candidates)
+
+        code, payload = self.judge_production(inspection_id)
+        self.assertEqual(
+            (code, payload["class"], payload["pass_count"]), (0, "pass", 4)
+        )
+        self.assertEqual(payload["confirm"], [])
+
+        code, payload, _ = self.judge(inspection_id)
+        self.assertEqual((code, payload["class"]), (0, "confirm"))
+        self.assertEqual(len(payload["confirm"]), 4)
 
     def test_no_candidates_is_pass(self):
         code, payload, _ = self.judge(self.make_workspace([]))

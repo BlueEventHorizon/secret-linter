@@ -1,0 +1,40 @@
+{
+  "content_hash": "ed2596b2ecbce11cc9ff6042750968e6171334084493eef87ee3e4a9163397e2",
+  "doc_link_id": "DLID-d2xg03hvdvns",
+  "keywords": [
+    "secret-linter",
+    "sensitive information",
+    "requirements",
+    "allowlist",
+    "secret-name list",
+    "pattern detection",
+    "AI detection",
+    "--rules-only",
+    "--branch history scan",
+    "suppression marker"
+  ],
+  "path": "docs/specs/secret-linter/requirements/REQ-032_secret-linter.md",
+  "purpose": "Requirements for the secret-linter skill that inspects code and history for sensitive information before it leaves for Git or GitHub, returning pass, fail, or could-not-run.",
+  "summary": [
+    "Overview: inspect before external exposure; committed secrets count as leaked; results show values as-is to the developer",
+    "Glossary: sensitive candidate, sensitivity judgment, pattern-based detection, AI-based detection",
+    "FNC-3001: scope selection via --diff, --branch, --files, or --dirs; only one at a time; zero targets pass",
+    "FNC-3002: deterministic pattern detection always runs; AI detection via subagent unless --rules-only; retry once on bad format",
+    "FNC-3003: judgment into fail, needs-confirmation, pass; reserved test words pass; user answers update lists",
+    "FNC-3004: allowlist (bundled and project) and secret-name list in home YAML; secret-name list wins",
+    "FNC-3005: confirmation and list appending are done by this feature, not the caller",
+    "FNC-3007: invocation and final line format secret-linter: pass / fail / could not run, without values",
+    "Display requirements: positions, kinds, values, suppression marker, skipped files, no result files",
+    "Error cases and out-of-scope items such as pre-commit hook"
+  ],
+  "tasks": [
+    "Implementing or modifying the secret-linter skill",
+    "Designing the secret-linter pipeline",
+    "Reviewing secret detection and judgment behavior",
+    "Writing tests for scope resolution and judgment",
+    "Changing allowlist or secret-name list handling",
+    "Integrating secret-linter from a caller before push or PR",
+    "Updating result display or final-line output"
+  ],
+  "title": "REQ-032 secret-linter（機密情報の検査）要件定義書"
+}

@@ -15,7 +15,7 @@
    ``package_name`` で、同梱の許可リストの接頭辞に一致 → ``pass``（``allowlist_bundled_package``）、
    プロジェクトの許可リストの ``接頭辞.*`` の項目に一致 → ``pass``（``allowlist_project``）
 3. ``kind`` が ``fail`` の種別 → ``fail``
-4. 文書用の予約値 → ``pass``
+4. 文書用の予約値、またはテスト・例示用の予約語 → ``pass``
 5. メールアドレスで、プロジェクトの許可リストに完全一致の項目がある → ``pass``（``allowlist_project``）
 6. メールアドレス（上に当たらないもの） → ``confirm``
 7. 許可リストに一致する → ``pass``
@@ -49,6 +49,15 @@
 - IP アドレス: 192.0.2.0/24・198.51.100.0/24・203.0.113.0/24（IPv4）、2001:db8::/32（IPv6）
 - パッケージ名: 予約ドメイン（example.com・example.net・example.org）を逆にした形、すなわち ``com.example``・
   ``net.example``・``org.example`` で始まるもの（ラベル単位。大文字小文字は区別しない）
+
+## テスト・例示用の予約語（固定の一覧。利用者が指定するものではない。本モジュールの 1 か所だけに持つ）
+
+人名・会社名・リソース名について、テスト・例示に使ってよいと定めた語である（``RESERVED_WORDS``）。規格が予約した
+値ではない。判定の規則は文書用の予約値と同じ（手順 4。予約語は除外して通す）で、予約語の一覧だけが増える。
+
+- 一覧は閉じており、値の全体が語と完全に一致するものだけが予約語である（大文字小文字・前後の文字を区別する）。
+  ただし、値の末尾の ``.`` 1 つは除いて比べる（文末の ``Example Corp.`` を、会社名の検出が ``.`` を含めて拾うため）
+- 値だけで決まり、種別・置かれた場所に依存しない。ただし手順 1（機密の名前リスト）と手順 3（不合格の種別）が先に効く
 
 ## リストの一致方法
 
@@ -148,6 +157,13 @@ RESERVED_NETWORKS = tuple(
     )
 )
 
+#: テスト・例示用の予約語（区分ごと。完全一致）。この 1 か所だけに持つ。SKILL ``guide-sample-value`` が載せる一覧と一致させる
+RESERVED_WORDS = {
+    "person": ("テスト太郎", "テスト花子", "Test Taro"),
+    "company": ("テスト商事", "ほげ商事", "Example Corp"),
+    "resource": ("example-bucket", "example-queue", "example-db"),
+}
+
 #: 文書用の予約値（予約ドメインを逆にしたパッケージ名の先頭）。この 1 か所だけに持つ
 _RESERVED_PACKAGE_RE = re.compile(r"(?:com|net|org)\.example(?:\.|$)", re.IGNORECASE)
 
@@ -235,6 +251,15 @@ def is_reserved_value(value):
     ):
         return True
     return "." in name and name.rsplit(".", 1)[-1] in RESERVED_TLDS
+
+
+def is_reserved_word(value):
+    """値が、テスト・例示用の予約語（``RESERVED_WORDS``）のいずれかと完全に一致するなら True。
+
+    値の末尾の ``.`` 1 つは除いて比べる（文末の ``Example Corp.`` を通すため）。
+    """
+    body = value[:-1] if value.endswith(".") else value
+    return any(body in words for words in RESERVED_WORDS.values())
 
 
 # --- 機密の名前リスト ---------------------------------------------------------
@@ -386,7 +411,7 @@ def classify(candidate, lists):
             return PASS, package_reason
     if kind in FAIL_KINDS:
         return FAIL, REASON_FAIL_KIND
-    if is_reserved_value(value):
+    if is_reserved_value(value) or is_reserved_word(value):
         return PASS, REASON_RESERVED
     if is_email_candidate(candidate):
         if value in lists.project_allowlist:

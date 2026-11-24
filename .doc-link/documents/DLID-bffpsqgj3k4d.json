@@ -1,0 +1,37 @@
+{
+  "content_hash": "4a8522a2cb7b49f344f1e26ef422ea709f66558f5d950e1974ba46d5c3ea839f",
+  "doc_link_id": "DLID-bffpsqgj3k4d",
+  "keywords": [
+    "sensitive information",
+    "secret detection",
+    "severity catalog",
+    "reserved values",
+    "allowlist",
+    "secret-name list",
+    "suppression marker",
+    "package_name",
+    "judgment rules",
+    "credential revocation"
+  ],
+  "path": "linter/docs/sensitive_information_spec.md",
+  "purpose": "Normative spec defining what sensitive information must not enter a repository, acceptable notations, detection approach, severity catalog, and the deterministic judgment rules used by the secret-linter.",
+  "summary": [
+    "Premise: committed secrets are treated as leaked, so remediation requires revocation and reissue rather than deletion",
+    "Prohibited items: authentication/authorization secrets and dangerous-to-publish non-secrets such as internal network, personal data, customer IDs, real app package names",
+    "Acceptable notations: env var references, explicit placeholders, public values, documented reserved sample values; doubtful cases are treated as leaks",
+    "Rule against example values made by slightly altering real values",
+    "Detection approach combining pattern detection and AI detection with deterministic judgment; suppression marker; values shown only to the user",
+    "Severity catalog of ten violations (critical, major, minor) with rationale",
+    "Judgment procedure: fail, needs-confirmation, pass; ordered rules; category per candidate type; reserved domains, IPs, package names and test words",
+    "Two lists (secret-name list and allowlist): user answer handling and matching methods per entry form, including bundled allowlist kinds"
+  ],
+  "tasks": [
+    "Running or modifying the secret-linter scan and judgment logic",
+    "Reviewing code or documents for leaked credentials or sensitive information",
+    "Writing test inputs and example values safely using reserved values",
+    "Handling needs-confirmation findings and updating the secret-name list or allowlist",
+    "Updating specs, SKILL.md or README when detection or judgment behavior changes",
+    "Assessing severity of a finding and deciding on revocation"
+  ],
+  "title": "機密情報の混入防止"
+}
