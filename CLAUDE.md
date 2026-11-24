@@ -27,6 +27,7 @@ CI は上記に加え `.claude-plugin/marketplace.json` と `linter/.claude-plug
 検査制御は SKILL、決定論的処理は script、形式を持たない混入の検出は Agent に分担する。
 
 - `linter/skills/secret-linter/SKILL.md`: 検査制御（手順 1〜8）。**処理ロジック・分岐判定・JSON 組み立てを SKILL.md に書かない**。script を順に呼ぶだけ。最終行は `secret-linter: 合格 / 不合格 / 検査を実行できなかった（理由）` の 3 択（呼び出し元が機械的に読む）
+- `linter/skills/guide-sample-value/SKILL.md`: テスト・例示の値の書き方の案内だけを行う別の SKILL（script を持たない。検出・判定・書き換えをしない）。載せる予約語の一覧は `judgment.RESERVED_WORDS` と一致させる（`tests/test_guide_sample_value_definition.py` が確かめる）
 - `linter/skills/secret-linter/scripts/`: パイプライン
   `scan.py`（範囲解決 `targets.py`/`git_targets.py`/`history.py` → `units.json`、パターン検出 `patterns.py` → `pattern.json`）→ `ai_units.py` / `ai_add.py` / `ai_check.py` / `ai_finish.py`（AI 検出の受け渡し）→ `judge.py`（規則は `judgment.py` に 1 か所、出力整形は `judge_summary.py`）→ `answer.py`（要確認への回答を `lists.py` でリストへ追記し再判定）→ `report.py`（結果本文）→ `cleanup.py`（作業領域削除）
 - `linter/agents/secret-reader.md`: AI 検出 Agent。受け取るのは検査 ID だけ。候補は `ai_add.py` 経由でのみ報告し、JSON を自分で組み立てない。合否は決めない
@@ -43,7 +44,7 @@ CI は上記に加え `.claude-plugin/marketplace.json` と `linter/.claude-plug
 
 ## テスト上の注意
 
-secret-linter は**このリポジトリのテストファイル自身も検査する**ため、機密に見える値をソースへ直書きしない。入力の作り方の優先順は `tests/vocab.py` の docstring に従う: ①予約値（`example.com` 等）をそのまま書く → ②`vocab.no_reserved()`（同一プロセス）/ `vocab.argv(..., no_reserved=True)`（子プロセス。`tests/run_no_reserved.py` 経由）で予約値定数を空にする → ③予約値で表せない値だけ `domain` / `ip` / `legal_en` / `legal_ja` で断片から組み立てる。`tests/ai_support.py` は AI 検出テストの共通部品。`ai_tests/` は `secret-reader` の手動評価（自動テスト対象外）。
+secret-linter は**このリポジトリのテストファイル自身も検査する**ため、機密に見える値をソースへ直書きしない。入力の作り方の優先順は `tests/vocab.py` の docstring に従う: ①予約値・予約語（`example.com`・`テスト太郎` 等）をそのまま書く → ②`vocab.no_reserved()`（同一プロセス）/ `vocab.argv(..., no_reserved=True)`（子プロセス。`tests/run_no_reserved.py` 経由）で予約値・予約語の定数を空にする → ③予約値で表せない値だけ `domain` / `ip` / `legal_en` / `legal_ja` で断片から組み立てる。`tests/ai_support.py` は AI 検出テストの共通部品。`ai_tests/` は `secret-reader` の手動評価（自動テスト対象外）。
 
 ## バージョン・文書
 

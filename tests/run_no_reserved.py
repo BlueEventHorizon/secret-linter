@@ -29,6 +29,7 @@ import judgment  # noqa: E402
 judgment.RESERVED_DOMAINS = ()
 judgment.RESERVED_TLDS = ()
 judgment.RESERVED_NETWORKS = ()
+judgment.RESERVED_WORDS = {}
 
 sys.argv = [str(script), *sys.argv[2:]]
 runpy.run_path(str(script), run_name="__main__")

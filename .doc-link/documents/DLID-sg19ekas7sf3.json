@@ -1,0 +1,39 @@
+{
+  "content_hash": "72c3916f4a84b49e964e31ab1ed539c2de00c9d3469850716dc9bb5284721e68",
+  "doc_link_id": "DLID-sg19ekas7sf3",
+  "keywords": [
+    "reserved words",
+    "test values",
+    "example values",
+    "guide-sample-value",
+    "secret-linter",
+    "person name",
+    "company name",
+    "resource name",
+    "requirements",
+    "replacement advice"
+  ],
+  "path": "docs/specs/secret-linter/requirements/REQ-033_test_value_guidance_spec.md",
+  "purpose": "Requirements for reserved test and example words for person, company, and resource names, plus a new skill that guides writing sample values so they pass secret-linter inspection.",
+  "summary": [
+    "Overview: let users and AI write test and example values that avoid inspection hits",
+    "Prerequisite: linter plugin installed; judgment rules of REQ-032 unchanged; nine reserved words added",
+    "FNC-001: closed list of nine reserved words across person, company, and resource categories; exact match, trailing period ignored",
+    "FNC-002: reserved words always pass regardless of file location; judgment depends on value and category only",
+    "FNC-003: advise replacing test or example values with reserved words; no detection, no auto rewrite",
+    "Real credentials and private keys get revocation and reissue guidance instead of replacement",
+    "FNC-005: separate bundled skill conveys writing rules, reserved word table, and no altered real values",
+    "Guidance for tests that intentionally trigger detection is specified (details TBD-001)",
+    "Success definition and type judgment as pure-addition, not differential development",
+    "Open item TBD-001 on detection-purpose test guidance"
+  ],
+  "tasks": [
+    "Writing tests or documentation examples with sample values",
+    "Implementing the guide-sample-value skill",
+    "Changing the reserved word list in judgment",
+    "Designing test value guidance",
+    "Reviewing whether sample values pass secret-linter",
+    "Writing detection-purpose tests"
+  ],
+  "title": "REQ-033 テスト・例示の値の扱い 要件定義書"
+}

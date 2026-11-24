@@ -1,0 +1,40 @@
+{
+  "content_hash": "9be3e13601846d0ea9cc5e02166a3d226497196dafa36907d3017152732caf0d",
+  "doc_link_id": "DLID-500vtqdxsnvj",
+  "keywords": [
+    "secret-linter",
+    "sensitive information detection",
+    "REQ-032",
+    "pattern detection",
+    "AI detection agent",
+    "judgment rules",
+    "allowlist",
+    "workspace",
+    "guide-sample-value",
+    "script exit codes"
+  ],
+  "path": "docs/specs/secret-linter/design/DES-087_secret_linter_design.md",
+  "purpose": "Design document realizing REQ-032: a secret-linter SKILL orchestrating deterministic scripts and a custom AI agent to detect, judge and report sensitive information before it leaves the repository.",
+  "summary": [
+    "Inputs already fixed by requirements and rules, and how the design uses them",
+    "Scenario table SC-01 to SC-17 with display (DSP) and error (ERR) cases",
+    "Upstream design: responsibility classes, class diagram, sequence diagrams, shared data, module table (K/T/P/A/L/J/R/W contracts)",
+    "AI detection contract: output limited to position, kind and value; verification by workspace; retry once then fail",
+    "Script contracts, exit codes 0/1/2, SKILL call order and final-line verdicts (pass, fail, could not run)",
+    "Workspace layout in the OS temp directory, sealed append-only files, list file format and bundled allowlists",
+    "Detailed algorithms: target resolution (diff, branch, files, dirs), pattern detection rules, judgment order J-1, report presentation",
+    "guide-sample-value SKILL for test and example value guidance, reserved words kept in sync with judgment.RESERVED_WORDS",
+    "Test strategy per scenario (script tests, agent manual tests, SKILL procedure checks), TBD entropy threshold, traceability table"
+  ],
+  "tasks": [
+    "Implementing or modifying secret-linter scripts (scan, judge, answer, report, cleanup)",
+    "Changing pattern detection rules or secret kinds",
+    "Changing judgment rules, reserved values or reserved words",
+    "Editing the secret-linter SKILL.md or secret-reader agent",
+    "Changing allowlist or secret name list handling",
+    "Writing or reviewing tests for secret-linter",
+    "Designing the guide-sample-value SKILL",
+    "Reviewing design traceability to REQ-032 and REQ-033"
+  ],
+  "title": "DES-087 secret-linter（機密情報の検査）設計書"
+}
