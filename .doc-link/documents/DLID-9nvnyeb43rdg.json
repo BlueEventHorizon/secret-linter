@@ -1,0 +1,71 @@
+{
+  "applied_hash": "aaedba5d3886adf991ed06d5f2dc6f1259691f8003202177b5c65e1f247e57f0",
+  "content_hash": "",
+  "doc_link_id": "DLID-9nvnyeb43rdg",
+  "keywords": [],
+  "last_check": {
+    "result": "success"
+  },
+  "path": "docs/rules/plugin_claude_code_authoring_guide.md",
+  "purpose": "",
+  "references": [],
+  "sections": [
+    {
+      "content_hash": "3177ef8cd1af5096b2c85b1ee2d96c1fb7d61247e0ff7f9fe2262639e1398b39",
+      "heading": "起動経路の選び方",
+      "position": 3,
+      "section_id": "DLID-hypyv4gw4e49"
+    },
+    {
+      "content_hash": "4622822f503ff4a58c94d571db69bc964c452df7bb64b89f9ef7fc67f2341aec",
+      "heading": "起動経路",
+      "position": 2,
+      "section_id": "DLID-n5jhvyc5srpv"
+    },
+    {
+      "content_hash": "4d6e372bd1387e14e5fd7be77e121c96acd34af2552c52d3e1d43f54f3de7a31",
+      "heading": "継承型 SKILL",
+      "position": 4,
+      "section_id": "DLID-4rvpem6wdswv"
+    },
+    {
+      "content_hash": "804b7f690fb7eb490bb195c413acf6eae535b6cc1afdab417ecc4c971995009b",
+      "heading": "カスタム Agent",
+      "position": 5,
+      "section_id": "DLID-3v3bh5c4nawq"
+    },
+    {
+      "content_hash": "81c74b4f36b6b42e76a99ff78137a61c0912ee2ff45bf29cc0020de593e85230",
+      "heading": "Claude Code 作成ガイド（SKILL / カスタム Agent）",
+      "position": 0,
+      "section_id": "DLID-adx14b0c68q0"
+    },
+    {
+      "content_hash": "8a5dfd466c23e3cd4be7861937591ff827e50704ec25ab2792d186fbf3cf00d6",
+      "heading": "Agent の完了の待ち方 [MANDATORY]",
+      "position": 8,
+      "section_id": "DLID-mrd9a6bkbawy"
+    },
+    {
+      "content_hash": "c53235ce41bd9ccbfbaaa531af19a5c3a35208d4bc0f6f9f219ccd335181b85d",
+      "heading": "別スキルの呼び出し [MANDATORY]",
+      "position": 7,
+      "section_id": "DLID-jka11cg2dj97"
+    },
+    {
+      "content_hash": "ece86db1b3a57b3b37468fd092917641b70e569794381f7f2091d7ef06e7a851",
+      "heading": "多重防御",
+      "position": 6,
+      "section_id": "DLID-whx088q98evr"
+    },
+    {
+      "content_hash": "f689ce78a340ff64af7ac1215aca5b0350821c0e04ddaad625a008ef9a7453a5",
+      "heading": "名称",
+      "position": 1,
+      "section_id": "DLID-b92xzg01vn5k"
+    }
+  ],
+  "summary": [],
+  "tasks": [],
+  "title": "Claude Code 作成ガイド（SKILL / カスタム Agent）"
+}

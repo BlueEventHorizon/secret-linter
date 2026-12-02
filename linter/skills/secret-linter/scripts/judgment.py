@@ -11,19 +11,22 @@
 候補ごとに、次の順で最初に当たったものを採る。
 
 1. 機密の名前リストに一致する → ``fail``
-2. ``package_name`` で、予約ドメインを逆にした形 → ``pass``（``reserved_value``）
+2. テスト・例示用の予約語 → ``pass``（``reserved_value``。種別に依らない。不合格の種別にも先に効く）
+   ``package_name`` で、予約ドメインを逆にした形 → ``pass``（``reserved_value``）
    ``package_name`` で、同梱の許可リストの接頭辞に一致 → ``pass``（``allowlist_bundled_package``）、
    プロジェクトの許可リストの ``接頭辞.*`` の項目に一致 → ``pass``（``allowlist_project``）
 3. ``kind`` が ``fail`` の種別 → ``fail``
-4. 文書用の予約値、またはテスト・例示用の予約語 → ``pass``
+4. 文書用の予約値 → ``pass``
 5. メールアドレスで、プロジェクトの許可リストに完全一致の項目がある → ``pass``（``allowlist_project``）
 6. メールアドレス（上に当たらないもの） → ``confirm``
 7. 許可リストに一致する → ``pass``
 8. ``kind`` が ``confirm`` の種別 → ``confirm``
 
-2 は、``fail`` の種別が文書用の予約値と許可リストを通さない例外である。検出側は予約ドメインを逆にした形を除かず
+2 は、``fail`` の種別が文書用の予約値と許可リストを通さない原則の、例外である。例外は 2 つだけである。
+一つは、テスト・例示用の予約語（閉じた 9 語の完全一致。秘密ではありえないため、``password = "…"`` のような
+``fail`` の種別の値にも先に効く）。もう一つは ``package_name`` で、検出側は予約ドメインを逆にした形を除かず
 （除くと、同じ値が ``domain`` として拾われる）、本モジュールが通過にする。``package_name`` が通るのは、
-この 2 の規則だけである（上の 5・7 の許可リストの一致は、``fail`` の種別には効かない）。
+この規則だけである（上の 5・7 の許可リストの一致は、``fail`` の種別には効かない）。
 
 メールアドレスは、同梱の許可リストの公開ドメインや、プロジェクトの許可リストのドメイン・``*.`` の項目では
 通さない（個人のアドレスを一括で許さない）。逆に、メールアドレスの項目は、ドメインの候補を通さない
@@ -53,11 +56,11 @@
 ## テスト・例示用の予約語（固定の一覧。利用者が指定するものではない。本モジュールの 1 か所だけに持つ）
 
 人名・会社名・リソース名について、テスト・例示に使ってよいと定めた語である（``RESERVED_WORDS``）。規格が予約した
-値ではない。判定の規則は文書用の予約値と同じ（手順 4。予約語は除外して通す）で、予約語の一覧だけが増える。
+値ではない。予約語は除外して通す（手順 2。種別に依らず、``fail`` の種別より先に通す）。
 
 - 一覧は閉じており、値の全体が語と完全に一致するものだけが予約語である（大文字小文字・前後の文字を区別する）。
   ただし、値の末尾の ``.`` 1 つは除いて比べる（文末の ``Example Corp.`` を、会社名の検出が ``.`` を含めて拾うため）
-- 値だけで決まり、種別・置かれた場所に依存しない。ただし手順 1（機密の名前リスト）と手順 3（不合格の種別）が先に効く
+- 値だけで決まり、種別・置かれた場所に依存しない。先に効くのは手順 1（機密の名前リスト）だけである
 
 ## リストの一致方法
 
@@ -401,6 +404,8 @@ def classify(candidate, lists):
 
     if matches_secret_name(value, lists.secret_names):
         return FAIL, REASON_NAME_LIST
+    if is_reserved_word(value):
+        return PASS, REASON_RESERVED
     if kind == "package_name" and _RESERVED_PACKAGE_RE.match(value):
         return PASS, REASON_RESERVED
     if kind == "package_name":
@@ -411,7 +416,7 @@ def classify(candidate, lists):
             return PASS, package_reason
     if kind in FAIL_KINDS:
         return FAIL, REASON_FAIL_KIND
-    if is_reserved_value(value) or is_reserved_word(value):
+    if is_reserved_value(value):
         return PASS, REASON_RESERVED
     if is_email_candidate(candidate):
         if value in lists.project_allowlist:

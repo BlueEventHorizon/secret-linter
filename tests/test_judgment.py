@@ -478,13 +478,30 @@ class ReservedWordTest(unittest.TestCase):
             (FAIL, judgment.REASON_NAME_LIST),
         )
 
-    def test_fail_kind_is_fail_even_for_a_reserved_word(self):
+    def test_reserved_words_pass_even_for_a_fail_kind(self):
+        # 予約語は秘密ではありえない（閉じた 9 語の完全一致）。不合格の種別の値でも、機密の名前リスト以外には負けない
         for kind in sorted(judgment.FAIL_KINDS):
             for word in self.words():
                 with self.subTest(kind=kind, word=word):
                     self.assertEqual(
-                        classify(kind, word), (FAIL, judgment.REASON_FAIL_KIND)
+                        classify(kind, word), (PASS, judgment.REASON_RESERVED)
                     )
+
+    def test_values_that_only_resemble_a_reserved_word_stay_fail_for_a_fail_kind(self):
+        for kind in sorted(judgment.FAIL_KINDS):
+            for value in ("example-bucket-prod", "example_bucket", "テスト太郎さん"):
+                with self.subTest(kind=kind, value=value):
+                    self.assertEqual(
+                        classify(kind, value), (FAIL, judgment.REASON_FAIL_KIND)
+                    )
+
+    def test_secret_name_wins_over_reserved_word_for_a_fail_kind(self):
+        for kind in sorted(judgment.FAIL_KINDS):
+            with self.subTest(kind=kind):
+                self.assertEqual(
+                    classify(kind, "example-db", secret_names=["example-db"]),
+                    (FAIL, judgment.REASON_NAME_LIST),
+                )
 
 
 class SecretNameMatchTest(unittest.TestCase):
