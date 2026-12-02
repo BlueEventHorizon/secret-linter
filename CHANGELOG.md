@@ -4,6 +4,19 @@
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-02
+
+### linter
+
+- **feat**: テスト・例示に使ってよい予約語 9 語（人名 `テスト太郎`・`テスト花子`・`Test Taro`、会社名 `テスト商事`・`ほげ商事`・`Example Corp`、リソース名 `example-bucket`・`example-queue`・`example-db`）を、判定で通すようにした。値の全体が語と完全に一致するものだけが対象で、値の末尾の `.` 1 つは除いて比べる（#1）。
+- **feat**: テスト・例示の値の書き方を案内する SKILL `guide-sample-value`（`/linter:guide-sample-value`）を追加した。予約語の表・書き方の規律・予約語への置き換えの助言・実在の認証情報の失効と再発行の案内を載せる。助言だけを行い、検出・判定・書き換えはしない（#1）。
+- **fix**: パスワードの位置に書いた予約語（`password = "example-db"` など）が、不合格の種別（`secret_assignment`・`password_prose`・`connection_string`）の判定が先に効いて不合格になっていた。予約語の通過を、機密の名前リスト（先に効く）以外の判定より先に置いた。機密の名前リストに載せた語は、予約語でも不合格のままである。文書用の予約値（`example.com` など）は、パターンで一致して本物のパスワードを通すため、順序を変えていない（#1）。
+- **changed**: 規範文書 `sensitive_information_spec.md` の §7.1・§7.3 に、予約語の通過を定めた。
+
+### marketplace
+
+- **chore**: linter 0.1.2 のリリースに伴い marketplace バージョンをバンプ
+
 ## [0.1.1] - 2026-10-27
 
 ### linter
