@@ -1,4 +1,5 @@
 {
+  "applied_hash": "e8a667e860b2b817cda35da387ce3771b5a5a5dd3c1bfe47f689e0d6f07ffb89",
   "content_hash": "4a8522a2cb7b49f344f1e26ef422ea709f66558f5d950e1974ba46d5c3ea839f",
   "doc_link_id": "DLID-bffpsqgj3k4d",
   "keywords": [
@@ -13,8 +14,146 @@
     "judgment rules",
     "credential revocation"
   ],
+  "last_check": {
+    "result": "success"
+  },
   "path": "linter/docs/sensitive_information_spec.md",
   "purpose": "Normative spec defining what sensitive information must not enter a repository, acceptable notations, detection approach, severity catalog, and the deterministic judgment rules used by the secret-linter.",
+  "references": [],
+  "sections": [
+    {
+      "content_hash": "260400e348fbb584a9a2e767a0679776cc18d4175d5b083532d4ae0fee7f9a06",
+      "heading": "3. 許容される書き方",
+      "position": 5,
+      "section_id": "DLID-wc7a8321d7hd"
+    },
+    {
+      "content_hash": "2f0d5103d7d92a61d87d68e791e43b7a05498893dc30b611ee8d0a8540aeaaf9",
+      "heading": "7.1 判定の順序",
+      "position": 13,
+      "section_id": "DLID-2mdjs67eg9z5"
+    },
+    {
+      "content_hash": "3e06fe5877c631b6ad5914c6bdfec97317846ee61ca0332ab526204d48f5ea39",
+      "heading": "2.1 認証・認可の秘密",
+      "position": 3,
+      "section_id": "DLID-c9by5agsn205"
+    },
+    {
+      "content_hash": "413b99aef79d928480f6a663eff5ebe2e739a4ccc58e9f4b37995fe6b4987a8a",
+      "heading": "5.2 抑制マーカー",
+      "position": 9,
+      "section_id": "DLID-0gks9qqw516m"
+    },
+    {
+      "content_hash": "4559ad02ea8c3944e6dc3c5e5f20145be43acf67eb22ec192c4989833190c670",
+      "heading": "7. 機密判定",
+      "position": 12,
+      "section_id": "DLID-ky3mh1nbqrqt"
+    },
+    {
+      "content_hash": "4f2639df6e53091497b0700f70606a31a1116889834138296fe554a6cd5218d3",
+      "heading": "2. 含めてはならないもの",
+      "position": 2,
+      "section_id": "DLID-9fhgzjmzc6fn"
+    },
+    {
+      "content_hash": "50ef39ca24d221799ae3d39671829c02f951bd905213b18ea4bec80bb9c5f652",
+      "heading": "2.2 秘密ではないが公開すると危険なもの",
+      "position": 4,
+      "section_id": "DLID-devzj8zfaymb"
+    },
+    {
+      "content_hash": "695ead45647ad12b9e7aeea5b648337b93d59de1128eea4218e8d2be981ecb19",
+      "heading": "8.1 利用者の回答とリストへの記録",
+      "position": 18,
+      "section_id": "DLID-vf2dz5tmbnpv"
+    },
+    {
+      "content_hash": "6dd016fa419e2101f2f1e27707c63e4442f4cd24745450153c6491bb0ec37ed3",
+      "heading": "5.3 検出した値を示す相手 [MANDATORY]",
+      "position": 10,
+      "section_id": "DLID-k8yqbnnn9dxm"
+    },
+    {
+      "content_hash": "6e9d9373906ad2d41978222af2bc1ceb5796bbcfaa147788555df275fe8139a0",
+      "heading": "5. 検出方式",
+      "position": 7,
+      "section_id": "DLID-rzyg25scn12x"
+    },
+    {
+      "content_hash": "71eb3e09dd46dc1e44fc2c10143dadc684cadea78e34fb83d7673d603b906b5a",
+      "heading": "7.3 文書用の予約値",
+      "position": 15,
+      "section_id": "DLID-rz0pnmb8rn5r"
+    },
+    {
+      "content_hash": "7341442f553ef5a2ba0653b1d8837fe97bafb8bc68c0dd8a7c62c579cf2aece1",
+      "heading": "5.1 構成",
+      "position": 8,
+      "section_id": "DLID-cb1myqw47qj4"
+    },
+    {
+      "content_hash": "8347112275ae63e4ac089b4d722491087402474fccef722f719e2a4cf60ec421",
+      "heading": "8.2 リストの一致方法",
+      "position": 19,
+      "section_id": "DLID-tt99sjc1n6x7"
+    },
+    {
+      "content_hash": "879d258257f3fe43aff7bccf83a275e7a5fabefb7eccb855893ae4161e02a37e",
+      "heading": "テスト・例示用の予約語",
+      "position": 16,
+      "section_id": "DLID-xf9dd5nb56e1"
+    },
+    {
+      "content_hash": "9337514c1d88354d64f8e9be10a9b3ddcff17dcc0fc839f644ebcab05f300b7a",
+      "heading": "1. 前提 — 混入は「消せば済む」問題ではない",
+      "position": 1,
+      "section_id": "DLID-n55prpgd42k9"
+    },
+    {
+      "content_hash": "9c32c3a52d58982d83d59ab1c2130217a6600582addf0f12999c5255da8a0d3c",
+      "heading": "機密情報の混入防止",
+      "position": 0,
+      "section_id": "DLID-3jkzn81z7cr7"
+    },
+    {
+      "content_hash": "a804dbf211ee25d4349de049217916728542358f5c9d897410cf76457e4ffa6e",
+      "heading": "機密の名前リスト",
+      "position": 20,
+      "section_id": "DLID-q5tn94wjwvjh"
+    },
+    {
+      "content_hash": "aab844f9ccc6345a419e8ce98debb94bd8d7556f1019065beb8c2f4ce9af2d7b",
+      "heading": "8. 2 つのリスト",
+      "position": 17,
+      "section_id": "DLID-bg1vtxv83sr4"
+    },
+    {
+      "content_hash": "d1562c76b906615a54a7ceb011fcdc493a3dc66d6f864e0a3fad12f3cd2ab964",
+      "heading": "7.2 種別ごとの区分",
+      "position": 14,
+      "section_id": "DLID-y5svfj7tzpws"
+    },
+    {
+      "content_hash": "e53b358a4c0514e34cd19f1495394eae4c40716838204e0f55ed64f5db9c077c",
+      "heading": "4. 実在の値を模した例示",
+      "position": 6,
+      "section_id": "DLID-ryz8sy6xgyec"
+    },
+    {
+      "content_hash": "e88bba4fb45736ee522aff91f0871ed563b6058df1910997b6536e7f8cfb2e39",
+      "heading": "許可リスト",
+      "position": 21,
+      "section_id": "DLID-4535jttapsx4"
+    },
+    {
+      "content_hash": "edcd2c19216719b2fcf946da2c54f919067bd77464d586a682e7e9cd92481b63",
+      "heading": "6. 重大度カタログ",
+      "position": 11,
+      "section_id": "DLID-rz2w6my788da"
+    }
+  ],
   "summary": [
     "Premise: committed secrets are treated as leaked, so remediation requires revocation and reissue rather than deletion",
     "Prohibited items: authentication/authorization secrets and dangerous-to-publish non-secrets such as internal network, personal data, customer IDs, real app package names",

@@ -1,4 +1,5 @@
 {
+  "applied_hash": "950e433a3fbbb2c478417c7a12250c3b94042a3b5e5e35e992971baa17c4bf1f",
   "content_hash": "ed2596b2ecbce11cc9ff6042750968e6171334084493eef87ee3e4a9163397e2",
   "doc_link_id": "DLID-d2xg03hvdvns",
   "keywords": [
@@ -13,8 +14,119 @@
     "--branch history scan",
     "suppression marker"
   ],
+  "last_check": {
+    "result": "success"
+  },
   "path": "docs/specs/secret-linter/requirements/REQ-032_secret-linter.md",
   "purpose": "Requirements for the secret-linter skill that inspects code and history for sensitive information before it leaves for Git or GitHub, returning pass, fail, or could-not-run.",
+  "references": [
+    {
+      "check": {
+        "found_path": "linter/docs/sensitive_information_spec.md",
+        "result": "match",
+        "scope": "linter/docs"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_content_hash": "e8a667e860b2",
+      "recorded_path": "../../../../linter/docs/sensitive_information_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-bffpsqgj3k4d",
+      "target_section_id": null
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "00c17add52464851347c064d0ed15888238d654492b45fa49fa923f89fe09263",
+      "heading": "要件一覧",
+      "position": 4,
+      "section_id": "DLID-96dyxd44n98f"
+    },
+    {
+      "content_hash": "0cc297dd996e4c520909ea874fa59ec6d0b934352bb41f74ff9bb309e44a241f",
+      "heading": "前提条件",
+      "position": 3,
+      "section_id": "DLID-zcdqq17jkxtn"
+    },
+    {
+      "content_hash": "2376fd3085083e4ace53c9ea477c01d2c215d13885d5a998094a4cfacbed440f",
+      "heading": "エラーケース",
+      "position": 12,
+      "section_id": "DLID-47y5z5z3aare"
+    },
+    {
+      "content_hash": "285652c4b780360e54c01d80b762f06d35d6be21f04ba5fd11a34986e91bf133",
+      "heading": "FNC-3007: 起動と結果の返却",
+      "position": 10,
+      "section_id": "DLID-1vmv2pkprcba"
+    },
+    {
+      "content_hash": "5f04952c6b2eb570fc866c5baa98f16b82848c507750d4bb570322875d04d62b",
+      "heading": "用語",
+      "position": 2,
+      "section_id": "DLID-z1g8mf9j7eqe"
+    },
+    {
+      "content_hash": "6eb89e461de985950c57b9f910d35842a85351b8316bb357ff9ec846911a869b",
+      "heading": "FNC-3002: パターンによる検出と、利用者が起動する AI による検出",
+      "position": 6,
+      "section_id": "DLID-c1pfvy150eg6"
+    },
+    {
+      "content_hash": "a1a00728560d0bacc0fed48de0a62002282e35f505cb7c8e4510c9d5babd3852",
+      "heading": "表示要件",
+      "position": 11,
+      "section_id": "DLID-jv76d3xnn29g"
+    },
+    {
+      "content_hash": "a66b3c08d28ec539d8d8d905043cf86eb2fdc2c12e8487048628b134f67278cf",
+      "heading": "FNC-3001: 対象の指定",
+      "position": 5,
+      "section_id": "DLID-zq4e2wse6608"
+    },
+    {
+      "content_hash": "bc88f9b3d8d5e9abb552ae6506a3eca8a65f9e06aa10db8cabed10b5854f1778",
+      "heading": "対象外",
+      "position": 13,
+      "section_id": "DLID-rw2q7rycqf0k"
+    },
+    {
+      "content_hash": "c5ffb29436f25d6e7163ce98b8e12e8fe250042f9dc30eee6d1854f77c299c16",
+      "heading": "概要",
+      "position": 1,
+      "section_id": "DLID-2bt4ygsc5rxc"
+    },
+    {
+      "content_hash": "ccddc19704280203417a627d92d776dc475ac26b45ffd2855018dd602b821958",
+      "heading": "REQ-032 secret-linter（機密情報の検査）要件定義書",
+      "position": 0,
+      "section_id": "DLID-jnce2dy43rny"
+    },
+    {
+      "content_hash": "cfb375913320a0dfecbfbe481a86a951c574836d0c7ccc41f3c5d25e0ff2a335",
+      "heading": "未確定事項",
+      "position": 14,
+      "section_id": "DLID-s8y8a3x6antm"
+    },
+    {
+      "content_hash": "d54d4cbfac4c439eba98829648cd068e6f4aaf63ee230a452a510e267a4f2905",
+      "heading": "FNC-3005: 確認の主体",
+      "position": 9,
+      "section_id": "DLID-1v8z988q35qh"
+    },
+    {
+      "content_hash": "d93f6157dbe800d68ebb944178985c6d0373e06cfc95ec7b70872ca18d040db4",
+      "heading": "FNC-3003: 機密判定と利用者への確認",
+      "position": 7,
+      "section_id": "DLID-92nknaahr4dr"
+    },
+    {
+      "content_hash": "fc0b995167fb6e63bcc64bd8658e5da6fa18bf07b31c088740237f6aab6ebe27",
+      "heading": "FNC-3004: 2 つのリスト",
+      "position": 8,
+      "section_id": "DLID-eazt52a6nbmf"
+    }
+  ],
   "summary": [
     "Overview: inspect before external exposure; committed secrets count as leaked; results show values as-is to the developer",
     "Glossary: sensitive candidate, sensitivity judgment, pattern-based detection, AI-based detection",
