@@ -1,0 +1,71 @@
+{
+  "applied_hash": "402493bc61ee6d3fae3086af498f0f5e3a7c996fc83687d296b6bd4984ce844a",
+  "content_hash": "",
+  "doc_link_id": "DLID-radzj58k03q5",
+  "keywords": [],
+  "last_check": {
+    "result": "success"
+  },
+  "path": "docs/rules/plugin_uv_usage_rules.md",
+  "purpose": "",
+  "references": [],
+  "sections": [
+    {
+      "content_hash": "09ac4e3dbb7f89d299e9c001b99adfd12c6aaf6b11fb7cc02c2bfe6921680919",
+      "heading": "適用範囲",
+      "position": 1,
+      "section_id": "DLID-7qxh6gn0znv2"
+    },
+    {
+      "content_hash": "35fa1eaef8aba09f05906415b7503141ca30148a7a925c1e3ac74f39e88fb09c",
+      "heading": "依存の追加と削除 [MANDATORY]",
+      "position": 4,
+      "section_id": "DLID-ayes0enzrdam"
+    },
+    {
+      "content_hash": "494bfe574a54b741e518d00ca96af1c92f0bc43cb97b43bbe55bab6e3acd0554",
+      "heading": "依存の宣言の置き場",
+      "position": 2,
+      "section_id": "DLID-4gfew57kjsnh"
+    },
+    {
+      "content_hash": "5212ba686d08bc46b239259a3c71ac770b39cac1310cc622b4f60c8ca711a398",
+      "heading": "uv 利用ルール",
+      "position": 0,
+      "section_id": "DLID-2mp0d0027j7b"
+    },
+    {
+      "content_hash": "774e38430ff459c468561d6e927d8c3414b4fa8817c41d28ba55be70fd208d09",
+      "heading": "実行 [MANDATORY]",
+      "position": 3,
+      "section_id": "DLID-etjrrhbh9r9e"
+    },
+    {
+      "content_hash": "7cdc78875e954708dec155738d2fddbb87ceb467994b750cb6f8b8f97cac1767",
+      "heading": "ロック",
+      "position": 5,
+      "section_id": "DLID-15fgz3m7j44e"
+    },
+    {
+      "content_hash": "8371bfa042c776533ee8e57cee7b01e6c8d5aa95329ca86d43e27e19edf58092",
+      "heading": "公開直後の版を取り込まない",
+      "position": 7,
+      "section_id": "DLID-9j5v1k3sma4c"
+    },
+    {
+      "content_hash": "9bda71073379adc5c9529fde0562fbaa27cff2ddb9e35de156785337dedc2a22",
+      "heading": "更新",
+      "position": 6,
+      "section_id": "DLID-h4a71yz1pwfk"
+    },
+    {
+      "content_hash": "b77ddba55cb44278a6a6e403106359b2dc42326bea46cc3d3bb8ee9a1aa6d22b",
+      "heading": "Python の版",
+      "position": 8,
+      "section_id": "DLID-baf8rp923ykd"
+    }
+  ],
+  "summary": [],
+  "tasks": [],
+  "title": "uv 利用ルール"
+}
