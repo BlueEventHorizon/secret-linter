@@ -1,0 +1,68 @@
+{
+  "applied_hash": "53c26630f106d05fe93bbd6dc49d11190bb7728366dd3bc03cfb0b9d37b39a9f",
+  "content_hash": "",
+  "doc_link_id": "DLID-vd4nswb4mqq5",
+  "keywords": [],
+  "last_check": {
+    "result": "success"
+  },
+  "path": "docs/rules/plugin_claude_code_reference.md",
+  "purpose": "",
+  "references": [
+    {
+      "check": {
+        "found_path": "docs/rules/plugin_claude_code_authoring_guide.md",
+        "result": "match",
+        "scope": "docs/rules"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_content_hash": "aaedba5d3886",
+      "recorded_path": "plugin_claude_code_authoring_guide.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-9nvnyeb43rdg",
+      "target_section_id": null
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "5a42130233bd78819fba5066c54340f043e4f6c608339c6bf2f31d921ff4f7b8",
+      "heading": "出典の記し方",
+      "position": 1,
+      "section_id": "DLID-38t3sh1y191f"
+    },
+    {
+      "content_hash": "5b42ae70b66005f4d477293fa7e64c972be85a74d912059888296f1a9ed13068",
+      "heading": "1. 起動経路 5 種と短縮名称",
+      "position": 2,
+      "section_id": "DLID-nn3n84h88xeh"
+    },
+    {
+      "content_hash": "71b21799319973097798ed8d23a070577590f8f69cc77f8068cf0fe02737cd97",
+      "heading": "`context: fork` の不具合",
+      "position": 3,
+      "section_id": "DLID-a1n1y34zam29"
+    },
+    {
+      "content_hash": "e5c8c2b875b328e0848a9d3f53366cc0c7f52d6c8c0a6e55cae6b2f9cb7c0783",
+      "heading": "Claude Code リファレンス（SKILL / プラグイン / Agent）",
+      "position": 0,
+      "section_id": "DLID-f3sns6q246jd"
+    },
+    {
+      "content_hash": "e7356619170aec8c4f68009a4e1598e8d726129c33d93d90ed865c89b8341d6a",
+      "heading": "2. `subagent_type` の値域",
+      "position": 4,
+      "section_id": "DLID-k3neq9akq3ws"
+    },
+    {
+      "content_hash": "f5706f9bddfc7abd8460d710dad3d996b131b11397cd739d31c41e51e01c50eb",
+      "heading": "3. Agent の起動に関する観測",
+      "position": 5,
+      "section_id": "DLID-g3gf20kk89tm"
+    }
+  ],
+  "summary": [],
+  "tasks": [],
+  "title": "Claude Code リファレンス（SKILL / プラグイン / Agent）"
+}

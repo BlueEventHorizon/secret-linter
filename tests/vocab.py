@@ -62,11 +62,15 @@ VOCAB_IPS = (
     "203.0.113.200",
     "2001:db8::1",
 )
+#: テスト・例示用の予約語（人名・会社名・リソース名）。値は ``judgment.RESERVED_WORDS`` と同じ
+VOCAB_PERSON_NAMES = ("テスト太郎", "テスト花子", "Test Taro")
+VOCAB_COMPANY_NAMES = ("テスト商事", "ほげ商事", "Example Corp")
+VOCAB_RESOURCE_NAMES = ("example-bucket", "example-queue", "example-db")
 
 
 @contextlib.contextmanager
 def no_reserved():
-    """このブロックの中だけ、文書用の予約値（ドメイン・末尾・IP の範囲）の定数を空にする。
+    """このブロックの中だけ、文書用の予約値（ドメイン・末尾・IP の範囲）とテスト・例示用の予約語の定数を空にする。
 
     ``docs.example.com`` 等が、予約値ではない値として判定される。``judgment`` を同一プロセスで呼ぶテスト用。
     """
@@ -74,6 +78,7 @@ def no_reserved():
         mock.patch.object(judgment, "RESERVED_DOMAINS", ()),
         mock.patch.object(judgment, "RESERVED_TLDS", ()),
         mock.patch.object(judgment, "RESERVED_NETWORKS", ()),
+        mock.patch.object(judgment, "RESERVED_WORDS", {}),
     ):
         yield
 

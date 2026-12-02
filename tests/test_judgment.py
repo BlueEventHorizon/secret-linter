@@ -411,6 +411,99 @@ class ReservedValueTest(unittest.TestCase):
         self.assertEqual(classify("private_ip", vocab.ip(10, 0, 0, 1))[0], CONFIRM)
 
 
+class ReservedWordTest(unittest.TestCase):
+    """テスト・例示用の予約語（人名・会社名・リソース名の 9 語）。値の全体が完全に一致するものだけ通す。"""
+
+    KINDS = ("person_name", "company_name", "resource_name")
+
+    def words(self):
+        return [w for words in judgment.RESERVED_WORDS.values() for w in words]
+
+    def test_the_closed_list_has_nine_words(self):
+        self.assertEqual(len(self.words()), 9)
+        self.assertEqual(len(set(self.words())), 9)
+
+    def test_reserved_words_pass_as_reserved_for_every_confirm_kind(self):
+        for kind in sorted(judgment.CONFIRM_KINDS):
+            for word in self.words():
+                with self.subTest(kind=kind, word=word):
+                    self.assertEqual(
+                        classify(kind, word), (PASS, judgment.REASON_RESERVED)
+                    )
+
+    def test_reserved_words_are_confirm_without_the_list(self):
+        with vocab.no_reserved():
+            for kind in self.KINDS:
+                for word in self.words():
+                    with self.subTest(kind=kind, word=word):
+                        self.assertEqual(
+                            classify(kind, word),
+                            (CONFIRM, judgment.REASON_CONFIRM_KIND),
+                        )
+
+    def test_values_that_only_resemble_a_reserved_word_are_confirm(self):
+        # 閉じた一覧の完全一致だけ。前後に文字を足した値・大文字小文字の違い・区切りの違いは通さない
+        for value in (
+            "テスト太郎さん",
+            # 法人格の表記を伴う形は、ソースへ直書きせず組み立てる（vocab.py）
+            vocab.legal_ja("テスト太郎"),
+            "テスト 太郎",
+            "test taro",
+            "TEST TARO",
+            "Example Corp" + "..",
+            "example-bucket-prod",
+            "my-example-bucket",
+            "example_bucket",
+        ):
+            with self.subTest(value=value):
+                self.assertEqual(
+                    classify("person_name", value),
+                    (CONFIRM, judgment.REASON_CONFIRM_KIND),
+                )
+                self.assertFalse(judgment.is_reserved_word(value))
+
+    def test_one_trailing_period_is_ignored(self):
+        # 会社名の検出は、文末の Example Corp. を「.」まで含めて拾う。末尾の「.」1 つは除いて比べる
+        for word in self.words():
+            with self.subTest(word=word):
+                self.assertTrue(judgment.is_reserved_word(word + "."))
+        self.assertEqual(
+            classify("company_hint", "Example Corp" + "."),
+            (PASS, judgment.REASON_RESERVED),
+        )
+
+    def test_secret_name_wins_over_reserved_word(self):
+        self.assertEqual(
+            classify("person_name", "テスト太郎", secret_names=["テスト太郎"]),
+            (FAIL, judgment.REASON_NAME_LIST),
+        )
+
+    def test_reserved_words_pass_even_for_a_fail_kind(self):
+        # 予約語は秘密ではありえない（閉じた 9 語の完全一致）。不合格の種別の値でも、機密の名前リスト以外には負けない
+        for kind in sorted(judgment.FAIL_KINDS):
+            for word in self.words():
+                with self.subTest(kind=kind, word=word):
+                    self.assertEqual(
+                        classify(kind, word), (PASS, judgment.REASON_RESERVED)
+                    )
+
+    def test_values_that_only_resemble_a_reserved_word_stay_fail_for_a_fail_kind(self):
+        for kind in sorted(judgment.FAIL_KINDS):
+            for value in ("example-bucket-prod", "example_bucket", "テスト太郎さん"):
+                with self.subTest(kind=kind, value=value):
+                    self.assertEqual(
+                        classify(kind, value), (FAIL, judgment.REASON_FAIL_KIND)
+                    )
+
+    def test_secret_name_wins_over_reserved_word_for_a_fail_kind(self):
+        for kind in sorted(judgment.FAIL_KINDS):
+            with self.subTest(kind=kind):
+                self.assertEqual(
+                    classify(kind, "example-db", secret_names=["example-db"]),
+                    (FAIL, judgment.REASON_NAME_LIST),
+                )
+
+
 class SecretNameMatchTest(unittest.TestCase):
     def match(self, value, *names):
         return judgment.matches_secret_name(value, list(names))

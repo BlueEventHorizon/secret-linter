@@ -1,0 +1,106 @@
+{
+  "applied_hash": "aa4128f2b59639feb3a4368128dadfb481bbacfdf0f05531fc54bef6da397652",
+  "content_hash": "72c3916f4a84b49e964e31ab1ed539c2de00c9d3469850716dc9bb5284721e68",
+  "doc_link_id": "DLID-sg19ekas7sf3",
+  "keywords": [
+    "reserved words",
+    "test values",
+    "example values",
+    "guide-sample-value",
+    "secret-linter",
+    "person name",
+    "company name",
+    "resource name",
+    "requirements",
+    "replacement advice"
+  ],
+  "last_check": {
+    "result": "success"
+  },
+  "path": "docs/specs/secret-linter/requirements/REQ-033_test_value_guidance_spec.md",
+  "purpose": "Requirements for reserved test and example words for person, company, and resource names, plus a new skill that guides writing sample values so they pass secret-linter inspection.",
+  "references": [],
+  "sections": [
+    {
+      "content_hash": "1976b9e37344ef59e00f80e4a43cd914f90a52c9c23354f902c10b4eaaf2e880",
+      "heading": "成功の定義",
+      "position": 8,
+      "section_id": "DLID-fz20tzn15jdg"
+    },
+    {
+      "content_hash": "37c2b6f6567b12adeae8efe1b6642c73261e9b70da92c596a4e1bb375cd4c059",
+      "heading": "要件一覧",
+      "position": 3,
+      "section_id": "DLID-efeym9bqvxfq"
+    },
+    {
+      "content_hash": "411289adfaa27f63e3018751fe8a819f606093750df03b645550343ade676b1d",
+      "heading": "前提条件",
+      "position": 2,
+      "section_id": "DLID-xp6v9rcjw1n0"
+    },
+    {
+      "content_hash": "60197ebdefc03e1098cc9dd85c09fea38cfddffcc65dd5e1a9397e949b34be95",
+      "heading": "FNC-005 規律を伝える SKILL",
+      "position": 7,
+      "section_id": "DLID-ga20qkx10xh8"
+    },
+    {
+      "content_hash": "614651ea65c0192d3a8168d9a0d348fac07d5ee3df7dfd19b63c793d4876fda8",
+      "heading": "REQ-033 テスト・例示の値の扱い 要件定義書",
+      "position": 0,
+      "section_id": "DLID-rnxvg083wh6a"
+    },
+    {
+      "content_hash": "66a65b0e3fe89b1f41220e10febc82080faa8a4689b24b77196ec03845a29275",
+      "heading": "概要",
+      "position": 1,
+      "section_id": "DLID-r6n4j0gd4h21"
+    },
+    {
+      "content_hash": "8b05cf13df6489df2c86512e79ad50cd257ba9505ee55ce6129a8a8ad1843c31",
+      "heading": "型の判定",
+      "position": 9,
+      "section_id": "DLID-6fd6am1e9pn8"
+    },
+    {
+      "content_hash": "9a016daf7e60df2a04427c3a2a91d28f5ece1acbefcd7df40024491f0815c6e3",
+      "heading": "FNC-002 予約語の通過",
+      "position": 5,
+      "section_id": "DLID-5tv3wdx4yy19"
+    },
+    {
+      "content_hash": "b1f03139a5da52f49a1e2d82db1a548434c27c87f111a0ad1c4b807c0d22aa72",
+      "heading": "FNC-001 予約語の定義",
+      "position": 4,
+      "section_id": "DLID-p3k784asjwwy"
+    },
+    {
+      "content_hash": "e5ef71ae7b244963db2d42e0f7cec00da3252a7c2731e577f3a7aaaacf14a82d",
+      "heading": "FNC-003 置き換えの助言",
+      "position": 6,
+      "section_id": "DLID-2rkb5hhtrszx"
+    }
+  ],
+  "summary": [
+    "Overview: let users and AI write test and example values that avoid inspection hits",
+    "Prerequisite: linter plugin installed; judgment rules of REQ-032 unchanged; nine reserved words added",
+    "FNC-001: closed list of nine reserved words across person, company, and resource categories; exact match, trailing period ignored",
+    "FNC-002: reserved words always pass regardless of file location; judgment depends on value and category only",
+    "FNC-003: advise replacing test or example values with reserved words; no detection, no auto rewrite",
+    "Real credentials and private keys get revocation and reissue guidance instead of replacement",
+    "FNC-005: separate bundled skill conveys writing rules, reserved word table, and no altered real values",
+    "Guidance for tests that intentionally trigger detection is specified (details TBD-001)",
+    "Success definition and type judgment as pure-addition, not differential development",
+    "Open item TBD-001 on detection-purpose test guidance"
+  ],
+  "tasks": [
+    "Writing tests or documentation examples with sample values",
+    "Implementing the guide-sample-value skill",
+    "Changing the reserved word list in judgment",
+    "Designing test value guidance",
+    "Reviewing whether sample values pass secret-linter",
+    "Writing detection-purpose tests"
+  ],
+  "title": "REQ-033 テスト・例示の値の扱い 要件定義書"
+}

@@ -1,0 +1,125 @@
+{
+  "applied_hash": "c8ad9d77952d8a35db218f5689cdc2465b1a1da94913c76274e5324333ba7436",
+  "content_hash": "",
+  "doc_link_id": "DLID-ynvpwpqzmxtf",
+  "keywords": [],
+  "last_check": {
+    "result": "success"
+  },
+  "path": "docs/rules/plugin_implementation_guidelines.md",
+  "purpose": "",
+  "references": [],
+  "sections": [
+    {
+      "content_hash": "0855b18e795a78f8f6f05d7e23d19dca2dbf178fce35469760f0d17fd15d1244",
+      "heading": "理由",
+      "position": 17,
+      "section_id": "DLID-jnwy145gahz3"
+    },
+    {
+      "content_hash": "113ee62e6d539cb8d46811cc5869836a733698cc6e9e5cdb4c10a444d5677c4e",
+      "heading": "テスト [CRITICAL]",
+      "position": 2,
+      "section_id": "DLID-qwbbsrywacyc"
+    },
+    {
+      "content_hash": "2e3bf014e2a0b45d294cce91c787827b097a5c568e9dc859c52a29165c71a7e3",
+      "heading": "バージョン関連ファイルは通常の作業で編集しない [CRITICAL]",
+      "position": 14,
+      "section_id": "DLID-fdc6ph1df1s2"
+    },
+    {
+      "content_hash": "37fdec6491c6d5e4f01c5477b580a02190331486d6bea4c9215302718225bd8d",
+      "heading": "スクリプトと文書の配置 [IMPORTANT]",
+      "position": 4,
+      "section_id": "DLID-wgz0jf14cmqc"
+    },
+    {
+      "content_hash": "5d5fb1714a30b660c5490b085eb5a1d8e499869239fac6f7f261df729e9414d0",
+      "heading": "プラグイン実装ガイドライン",
+      "position": 0,
+      "section_id": "DLID-ast0kdpsg6ce"
+    },
+    {
+      "content_hash": "7b0a3fe3c15b522ed1263524f444a4340e2eb9f3228859cc445e98a9f533a6c2",
+      "heading": "理由",
+      "position": 13,
+      "section_id": "DLID-rajj34x7wepj"
+    },
+    {
+      "content_hash": "8b1f446605e368ddd01b1fb0679acc8e786709a182b259057aefd9817e153356",
+      "heading": "禁止するパターン",
+      "position": 11,
+      "section_id": "DLID-1cxz3k8y56jb"
+    },
+    {
+      "content_hash": "8fe8ee12ae15d72844e8dd81467b5ea167f0f322fcc475935535bafb333e0535",
+      "heading": "フォールバックを反射的に書かない [MANDATORY]",
+      "position": 10,
+      "section_id": "DLID-nmx4420gn858"
+    },
+    {
+      "content_hash": "97fcaada70f8085104b74f58f50bac99659c82d8173bd0b49f8b21625ff5d84a",
+      "heading": "使わないコードは削除する [IMPORTANT]",
+      "position": 8,
+      "section_id": "DLID-37xbh4j3gtvr"
+    },
+    {
+      "content_hash": "aeeae295a83c7c465e525503c9440431b430fc6a8ea2e84c6b5495de73ea2b39",
+      "heading": "AI が解釈する入力にスクリプトのパーサーを使わない [CRITICAL]",
+      "position": 9,
+      "section_id": "DLID-8z2k710951tj"
+    },
+    {
+      "content_hash": "ba93d90adbf487a2e5c7cd6267a854175631ac204b9e5aa2f2ec7a46cbb55269",
+      "heading": "編集しない対象",
+      "position": 15,
+      "section_id": "DLID-v1br59ynazmb"
+    },
+    {
+      "content_hash": "c353c22bf04de2faa32ba5297576874b70851e6cdd380869d5f6a710098bffa1",
+      "heading": "他のコンポーネントへの窓口は SKILL だけ [MANDATORY]",
+      "position": 7,
+      "section_id": "DLID-zm8z73a8mgqs"
+    },
+    {
+      "content_hash": "c68f9dd439e81238993c8b5ab7bf21cdca02fcbd3f41c98436bf71c4fdab57a0",
+      "heading": "配布物は開発用の文書を参照しない [MANDATORY]",
+      "position": 6,
+      "section_id": "DLID-pk9pda85xp02"
+    },
+    {
+      "content_hash": "c8df538164f061c725d375953444f3c3ddfb8f599b4df3692d110e89fc17c641",
+      "heading": "例外",
+      "position": 16,
+      "section_id": "DLID-bae5e7qaw4tm"
+    },
+    {
+      "content_hash": "da6fd93707e336a7b34ebd2a0cea7755757f4934d0915f502b5c00764c8758d0",
+      "heading": "判断の手順",
+      "position": 12,
+      "section_id": "DLID-vbn6wtcq7b8d"
+    },
+    {
+      "content_hash": "e563b621496dc34a7e1793a48dbafe656734e9d8e30781693065ba52481f3862",
+      "heading": "スクリプト言語と依存 [IMPORTANT]",
+      "position": 1,
+      "section_id": "DLID-pwxcqba5pmrk"
+    },
+    {
+      "content_hash": "e56fb5acd0d2f433b41d20c6af90f0bd4d1c70c69e052547ac8b827d25730698",
+      "heading": "一時ファイルは `.temp/<plugin>/<skill>/` に `Write` ツールで書く [CRITICAL]",
+      "position": 5,
+      "section_id": "DLID-zps358kj9z58"
+    },
+    {
+      "content_hash": "f9b40bf2c2ffb02795f1418f31a6026b6833dc463e14541c706e45e8e22e633c",
+      "heading": "SKILL.md にインラインスクリプトを書かない [CRITICAL]",
+      "position": 3,
+      "section_id": "DLID-bdwkpfd8ha2x"
+    }
+  ],
+  "summary": [],
+  "tasks": [],
+  "title": "プラグイン実装ガイドライン"
+}

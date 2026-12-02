@@ -1,0 +1,304 @@
+{
+  "applied_hash": "ac8c9e83e94804375b7e6f40b9f1433163ffdc605ec76cf29b3847b0644258e0",
+  "content_hash": "9be3e13601846d0ea9cc5e02166a3d226497196dafa36907d3017152732caf0d",
+  "doc_link_id": "DLID-500vtqdxsnvj",
+  "keywords": [
+    "secret-linter",
+    "sensitive information detection",
+    "REQ-032",
+    "pattern detection",
+    "AI detection agent",
+    "judgment rules",
+    "allowlist",
+    "workspace",
+    "guide-sample-value",
+    "script exit codes"
+  ],
+  "last_check": {
+    "result": "success"
+  },
+  "path": "docs/specs/secret-linter/design/DES-087_secret_linter_design.md",
+  "purpose": "Design document realizing REQ-032: a secret-linter SKILL orchestrating deterministic scripts and a custom AI agent to detect, judge and report sensitive information before it leaves the repository.",
+  "references": [
+    {
+      "check": {
+        "found_path": "docs/specs/secret-linter/requirements/REQ-032_secret-linter.md",
+        "result": "match",
+        "scope": "docs/specs/secret-linter/requirements"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_content_hash": "950e433a3fbb",
+      "recorded_path": "../requirements/REQ-032_secret-linter.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-d2xg03hvdvns",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "linter/docs/sensitive_information_spec.md",
+        "result": "match",
+        "scope": "linter/docs"
+      },
+      "kind": "document",
+      "position": 1,
+      "recorded_content_hash": "e8a667e860b2",
+      "recorded_path": "../../../../linter/docs/sensitive_information_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-bffpsqgj3k4d",
+      "target_section_id": null
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "0bc6ad6373822d4e103d44fc9dde0499a6fef28512cbca8751bdd79d3ea3c59d",
+      "heading": "シナリオ表",
+      "position": 3,
+      "section_id": "DLID-mwnchw2px61r"
+    },
+    {
+      "content_hash": "0d2f33ceb3ada8a7ffcf698f2bb9e73a96109b29ae11dbf1d52fbcb1203b23fe",
+      "heading": "追跡表",
+      "position": 36,
+      "section_id": "DLID-n7g564e5s4r0"
+    },
+    {
+      "content_hash": "3c744dae42a965c39a3af9f859198490d13ee993361841e8f7657479a9d0a857",
+      "heading": "モジュール表",
+      "position": 12,
+      "section_id": "DLID-x05g40ecynxx"
+    },
+    {
+      "content_hash": "497c250d256a24ad768e4e8f26ddbee80a8f1a4b383c92d72b2d16b50737a598",
+      "heading": "詳細設計",
+      "position": 17,
+      "section_id": "DLID-cbgetxzkqhhy"
+    },
+    {
+      "content_hash": "4a49c453be015357461017a4bb11376838f21febabbe0d7dc02424e8ea7264a9",
+      "heading": "既存の実装・設計との照合",
+      "position": 14,
+      "section_id": "DLID-a43zng5n8sn0"
+    },
+    {
+      "content_hash": "588a0c0f32bc062188f04d52a9ed4ed861bde0c2c75a6e90313ec0825f751eea",
+      "heading": "リストのファイル",
+      "position": 23,
+      "section_id": "DLID-dhrzd3s5v79b"
+    },
+    {
+      "content_hash": "5b98166cb8ab72a7bc55ef115a4414388899a90cce7796419ce4fff94041ba16",
+      "heading": "利用ライブラリ",
+      "position": 31,
+      "section_id": "DLID-qpwwka5gtwgn"
+    },
+    {
+      "content_hash": "5bd4943885f1257b8edbcb48aae6f6924608c08a1d2fc269453fe09c9866a5ca",
+      "heading": "SKILL が呼ぶ順序",
+      "position": 20,
+      "section_id": "DLID-tf8dkgdfnp3y"
+    },
+    {
+      "content_hash": "69fbafbb6b03ddac24063bc62bf2e0a0fe644559ac997cea03f732b79e9d7f0b",
+      "heading": "手段の決定",
+      "position": 18,
+      "section_id": "DLID-3jxws0m0seec"
+    },
+    {
+      "content_hash": "6b05c25b8ddac981ceb109fc8c4a581d84d0c79798f70bd6a2dfae2a8fd59c38",
+      "heading": "パターン検出（P-1）",
+      "position": 27,
+      "section_id": "DLID-x3kv9zpf52n6"
+    },
+    {
+      "content_hash": "70cdbc9ae5b52b0dd3e47ac8c778ae874ca4326b5a6cc65913764a7d45ed6f1f",
+      "heading": "AI 検出の入出力",
+      "position": 24,
+      "section_id": "DLID-j43fzq0v7127"
+    },
+    {
+      "content_hash": "7a00478784d9f3a94be15064651751cd9fdb882876cde658a64cc58397983560",
+      "heading": "クラス定義",
+      "position": 5,
+      "section_id": "DLID-wd4y582b8nxm"
+    },
+    {
+      "content_hash": "7c8b3130bcace71058cb0ce3e16248e76d06849c49a181fce622bb7c35a2472b",
+      "heading": "作業領域の中身",
+      "position": 22,
+      "section_id": "DLID-z1kttahnnhmh"
+    },
+    {
+      "content_hash": "801b8fae852c8186ea3ab5417300b8590d42e015ae2c60f171719f8e4fe375a4",
+      "heading": "未確定事項",
+      "position": 34,
+      "section_id": "DLID-k470n9kjvktt"
+    },
+    {
+      "content_hash": "80827d8e35329781438ec35e7499890832d650d904db716e76c905546adcd428",
+      "heading": "対象解決（T-1）",
+      "position": 26,
+      "section_id": "DLID-nbmns2wzx8mw"
+    },
+    {
+      "content_hash": "827e5473013ecc19382d975d3a6b9090c79634c49a7877532761567a4b09fe8a",
+      "heading": "動作の原理",
+      "position": 32,
+      "section_id": "DLID-mh20t8tepkqw"
+    },
+    {
+      "content_hash": "829d95404475a703df62434a3dc6ce86ba7d9e220c3fd174f00d1ff058fcb414",
+      "heading": "スクリプトの契約",
+      "position": 19,
+      "section_id": "DLID-jrdsx090ry47"
+    },
+    {
+      "content_hash": "85965271c9c3b0cbccd30bf1c7230b3298de7b3206d71e9a41b179b8820e6485",
+      "heading": "AI による検出（SC-05・06）",
+      "position": 9,
+      "section_id": "DLID-krx1ajhxpvyq"
+    },
+    {
+      "content_hash": "92975eab6dcde43756902f78c8fba97ae31d391413aa0a45d7347db65212c051",
+      "heading": "チェック項目の結果",
+      "position": 37,
+      "section_id": "DLID-wn05x98zy0y9"
+    },
+    {
+      "content_hash": "951486feb91aa6cddc2ea8697e76a0262ce3fcfbaf23ad6770c06a4a2f7e9ca4",
+      "heading": "見つけたものと判断",
+      "position": 15,
+      "section_id": "DLID-rpbz8kk691zx"
+    },
+    {
+      "content_hash": "968cb6e7d13692162c408663df857303297afa96d32cc34d8d7b45a03fb71250",
+      "heading": "機密判定（J-1）",
+      "position": 28,
+      "section_id": "DLID-mnsersk811xh"
+    },
+    {
+      "content_hash": "975e5f6d84a77e3df1b54cccef4c93b7166c822a15ac210c59faee4e4c377a5f",
+      "heading": "入力で決まっていること",
+      "position": 2,
+      "section_id": "DLID-67dc785t04jn"
+    },
+    {
+      "content_hash": "9d5c9a0796a00eedb9cdbd02db4f41edcae0837da9ed68f05f1be878c5581bfd",
+      "heading": "テスト",
+      "position": 33,
+      "section_id": "DLID-bgrceyf8wq00"
+    },
+    {
+      "content_hash": "9e33d95b310d87d87e332d56e19a4366fd4025b00bb7e25916730260fca38485",
+      "heading": "詳細なアルゴリズム",
+      "position": 25,
+      "section_id": "DLID-wec1azdzm9bq"
+    },
+    {
+      "content_hash": "a3f9894476d8ca25ed16baa9b31019d41448508da276d4465d43fc666c463cb2",
+      "heading": "クラス図",
+      "position": 6,
+      "section_id": "DLID-61af4ghdnc50"
+    },
+    {
+      "content_hash": "abc28fb3352c44f92375683c16081f3ddf928f043dacfecfce9ac57b4218a588",
+      "heading": "共有データ定義",
+      "position": 11,
+      "section_id": "DLID-x22e23bbpv30"
+    },
+    {
+      "content_hash": "b5cc5270db7f174f26ec73efd156858ad80a152e50d3768f240472875b144fac",
+      "heading": "要確認の確認とリストへの追記（SC-08・09）",
+      "position": 10,
+      "section_id": "DLID-gbpcm8v2v3ya"
+    },
+    {
+      "content_hash": "bbac2be75d182e5b2b746bdf9eaf0d4a642bac5da8330e9beb818c939eb5f05a",
+      "heading": "検査の流れ（SC-01・02・03・04・07・13・14・15・16）",
+      "position": 8,
+      "section_id": "DLID-cemq4gk2jwmg"
+    },
+    {
+      "content_hash": "c52a7acbfb113a772d94dd7aa1298f049cb76649928c579da2d4e5905bf12379",
+      "heading": "シーケンス図",
+      "position": 7,
+      "section_id": "DLID-jjs1cgqp132t"
+    },
+    {
+      "content_hash": "c818fc62829ed7bb8a7f9391fb35edbc8da41a1c5927c9f491797252b26d892b",
+      "heading": "上流の設計",
+      "position": 4,
+      "section_id": "DLID-2kqkmhafjy4a"
+    },
+    {
+      "content_hash": "da9637a47cdaeca9bb3b8bb6c225018a3f544f4610e9e86ce75e8b0a40e0831a",
+      "heading": "DES-087 secret-linter（機密情報の検査）設計書",
+      "position": 0,
+      "section_id": "DLID-ray9gash404s"
+    },
+    {
+      "content_hash": "dab863e19a8985ec024b0336281523d8a2d0aa4128a8fcc3b1f1a9eff3401988",
+      "heading": "概要",
+      "position": 1,
+      "section_id": "DLID-zpdg0gft6hqy"
+    },
+    {
+      "content_hash": "dad76280ae6769f98c5c480df148e347096d5ca4d9cd8674d7aad105f1f89885",
+      "heading": "構造の定義",
+      "position": 21,
+      "section_id": "DLID-fj8gdkry6xp0"
+    },
+    {
+      "content_hash": "dfbffa69fae5d95180df2287c65a6d0c6697de6e8039b0f2c3a4e754cdc7482a",
+      "heading": "整合性の確認",
+      "position": 35,
+      "section_id": "DLID-h4k11dbqf9fk"
+    },
+    {
+      "content_hash": "e51c13937d206ad0d07facb486ab8dd5aeb913e403e831c36b41d691390e90e8",
+      "heading": "型の判定",
+      "position": 16,
+      "section_id": "DLID-5zvr3ewx3t4x"
+    },
+    {
+      "content_hash": "f01f01d9ed38ada994f113f69ba115b8b5e229c4c75af006884a64c298488040",
+      "heading": "テスト・例示の値の案内（`guide-sample-value`）",
+      "position": 30,
+      "section_id": "DLID-1c6rzrqr04r4"
+    },
+    {
+      "content_hash": "f19c24e3f7bcac4c074153bacd7b5d4a24aa425d1f796697a145c67d8e773d23",
+      "heading": "結果提示（R-1）",
+      "position": 29,
+      "section_id": "DLID-g3j4950hftdf"
+    },
+    {
+      "content_hash": "f82fba849a1d881c690bacd931a22a7d4eb0378f01fde6a9d26b26c7e2c00792",
+      "heading": "AI の契約（A-1・A-2）",
+      "position": 13,
+      "section_id": "DLID-8vveyv87pp4m"
+    }
+  ],
+  "summary": [
+    "Inputs already fixed by requirements and rules, and how the design uses them",
+    "Scenario table SC-01 to SC-17 with display (DSP) and error (ERR) cases",
+    "Upstream design: responsibility classes, class diagram, sequence diagrams, shared data, module table (K/T/P/A/L/J/R/W contracts)",
+    "AI detection contract: output limited to position, kind and value; verification by workspace; retry once then fail",
+    "Script contracts, exit codes 0/1/2, SKILL call order and final-line verdicts (pass, fail, could not run)",
+    "Workspace layout in the OS temp directory, sealed append-only files, list file format and bundled allowlists",
+    "Detailed algorithms: target resolution (diff, branch, files, dirs), pattern detection rules, judgment order J-1, report presentation",
+    "guide-sample-value SKILL for test and example value guidance, reserved words kept in sync with judgment.RESERVED_WORDS",
+    "Test strategy per scenario (script tests, agent manual tests, SKILL procedure checks), TBD entropy threshold, traceability table"
+  ],
+  "tasks": [
+    "Implementing or modifying secret-linter scripts (scan, judge, answer, report, cleanup)",
+    "Changing pattern detection rules or secret kinds",
+    "Changing judgment rules, reserved values or reserved words",
+    "Editing the secret-linter SKILL.md or secret-reader agent",
+    "Changing allowlist or secret name list handling",
+    "Writing or reviewing tests for secret-linter",
+    "Designing the guide-sample-value SKILL",
+    "Reviewing design traceability to REQ-032 and REQ-033"
+  ],
+  "title": "DES-087 secret-linter（機密情報の検査）設計書"
+}

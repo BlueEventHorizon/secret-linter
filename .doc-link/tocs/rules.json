@@ -1,0 +1,40 @@
+{
+  "documents": [
+    "DLID-9nvnyeb43rdg",
+    "DLID-g78m09shecdy",
+    "DLID-radzj58k03q5",
+    "DLID-vd4nswb4mqq5",
+    "DLID-ynvpwpqzmxtf"
+  ],
+  "reverse_references": [
+    {
+      "source_doc_id": "DLID-9nvnyeb43rdg",
+      "source_section_id": null,
+      "target_doc_id": "DLID-vd4nswb4mqq5",
+      "target_section_id": null
+    },
+    {
+      "source_doc_id": "DLID-radzj58k03q5",
+      "source_section_id": null,
+      "target_doc_id": "DLID-ynvpwpqzmxtf",
+      "target_section_id": null
+    },
+    {
+      "source_doc_id": "DLID-vd4nswb4mqq5",
+      "source_section_id": null,
+      "target_doc_id": "DLID-9nvnyeb43rdg",
+      "target_section_id": null
+    }
+  ],
+  "target_spec": {
+    "dirs": [
+      "docs/rules"
+    ],
+    "exclude": [],
+    "key": "rules",
+    "mode": "targets",
+    "paths": []
+  },
+  "toc_key": "rules",
+  "version": 2
+}

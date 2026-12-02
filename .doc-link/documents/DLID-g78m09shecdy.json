@@ -1,0 +1,65 @@
+{
+  "applied_hash": "2488e149bd4fc2eeedfd33a7cec5039e665e1a429c5ac633c8d80ccb93441790",
+  "content_hash": "",
+  "doc_link_id": "DLID-g78m09shecdy",
+  "keywords": [],
+  "last_check": {
+    "result": "success"
+  },
+  "path": "docs/rules/plugin_script_error_output_rules.md",
+  "purpose": "",
+  "references": [],
+  "sections": [
+    {
+      "content_hash": "19fc5242cd65bbd28e9f7893ae29828263909fb18bb6ca4ee71a5259e19033b6",
+      "heading": "呼び出し側 [MANDATORY]",
+      "position": 4,
+      "section_id": "DLID-9dc03k22qw0k"
+    },
+    {
+      "content_hash": "2299820c1a9c88034f1438667f9e2eaa554795ed6b803cdfe809d4678b5b22d0",
+      "heading": "`3` 以上に共通の意味を置かない理由",
+      "position": 2,
+      "section_id": "DLID-dz0nhzfewz4j"
+    },
+    {
+      "content_hash": "662a777374265f2b54bcb07aca0ae3588a1b7b67755c83bc675de1e936537ec2",
+      "heading": "標準出力",
+      "position": 5,
+      "section_id": "DLID-54efgzn4tyje"
+    },
+    {
+      "content_hash": "7ddf34d37f7900a06607a6167e78f78eb7b36c2e57a96ca7273ea378fbf42ae4",
+      "heading": "終了コード [MANDATORY]",
+      "position": 1,
+      "section_id": "DLID-1ngjxsz6qj6m"
+    },
+    {
+      "content_hash": "a60162b29a37c4ea48ff120a5821d9bd2282e96a088e985b687fa27e0f5f56a6",
+      "heading": "例外",
+      "position": 7,
+      "section_id": "DLID-ze557fva8s90"
+    },
+    {
+      "content_hash": "b8920676b9591e94e60022149ac483f3c76fdb2b1584876b1f517e86fafd10c8",
+      "heading": "script のエラー出力",
+      "position": 0,
+      "section_id": "DLID-91tnwqcaa6fq"
+    },
+    {
+      "content_hash": "e834ec4943a29706634b0a4b8e27d26951735d414362e94053d7f0292e58455b",
+      "heading": "標準エラー出力",
+      "position": 6,
+      "section_id": "DLID-zt2jag2jd8z2"
+    },
+    {
+      "content_hash": "feef330fd6c55f1da0c809b47432fc6d489ddf02538fcbeacd0005bdd4c1b8ee",
+      "heading": "終了コードの宣言 [MANDATORY]",
+      "position": 3,
+      "section_id": "DLID-fjst741mjxjr"
+    }
+  ],
+  "summary": [],
+  "tasks": [],
+  "title": "script のエラー出力"
+}
