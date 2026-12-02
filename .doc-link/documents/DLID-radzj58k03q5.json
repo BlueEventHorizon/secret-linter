@@ -1,5 +1,5 @@
 {
-  "applied_hash": "402493bc61ee6d3fae3086af498f0f5e3a7c996fc83687d296b6bd4984ce844a",
+  "applied_hash": "c1caa00ee63bca9707ed15150d62c6f8b93e96d2a55ccc8ca9966d4914731754",
   "content_hash": "",
   "doc_link_id": "DLID-radzj58k03q5",
   "keywords": [],
@@ -8,16 +8,25 @@
   },
   "path": "docs/rules/plugin_uv_usage_rules.md",
   "purpose": "",
-  "references": [],
+  "references": [
+    {
+      "check": {
+        "found_path": "docs/rules/plugin_implementation_guidelines.md",
+        "result": "match",
+        "scope": "docs/rules"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_content_hash": "c8ad9d77952d",
+      "recorded_path": "plugin_implementation_guidelines.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-ynvpwpqzmxtf",
+      "target_section_id": null
+    }
+  ],
   "sections": [
     {
-      "content_hash": "09ac4e3dbb7f89d299e9c001b99adfd12c6aaf6b11fb7cc02c2bfe6921680919",
-      "heading": "適用範囲",
-      "position": 1,
-      "section_id": "DLID-7qxh6gn0znv2"
-    },
-    {
-      "content_hash": "35fa1eaef8aba09f05906415b7503141ca30148a7a925c1e3ac74f39e88fb09c",
+      "content_hash": "06dea8763070c05648b08eae2384e0f3417ea72fc1617dedaa8b607292baf353",
       "heading": "依存の追加と削除 [MANDATORY]",
       "position": 4,
       "section_id": "DLID-ayes0enzrdam"
@@ -29,10 +38,16 @@
       "section_id": "DLID-4gfew57kjsnh"
     },
     {
-      "content_hash": "5212ba686d08bc46b239259a3c71ac770b39cac1310cc622b4f60c8ca711a398",
-      "heading": "uv 利用ルール",
-      "position": 0,
-      "section_id": "DLID-2mp0d0027j7b"
+      "content_hash": "4b6977b707030a86c6ed4b995bed3936a6c5adfe58280e03f232d9d03e57ee07",
+      "heading": "Python の版",
+      "position": 8,
+      "section_id": "DLID-baf8rp923ykd"
+    },
+    {
+      "content_hash": "73d7ebde95583a3d390aa13bf174971cecbb104e9087296c990cb491626b3d49",
+      "heading": "適用範囲",
+      "position": 1,
+      "section_id": "DLID-7qxh6gn0znv2"
     },
     {
       "content_hash": "774e38430ff459c468561d6e927d8c3414b4fa8817c41d28ba55be70fd208d09",
@@ -53,16 +68,16 @@
       "section_id": "DLID-9j5v1k3sma4c"
     },
     {
+      "content_hash": "8f5492c7e169b832bdf28cb43824801ffa29e5f23b2d9e3cd2558793827b454a",
+      "heading": "uv 利用ルール",
+      "position": 0,
+      "section_id": "DLID-2mp0d0027j7b"
+    },
+    {
       "content_hash": "9bda71073379adc5c9529fde0562fbaa27cff2ddb9e35de156785337dedc2a22",
       "heading": "更新",
       "position": 6,
       "section_id": "DLID-h4a71yz1pwfk"
-    },
-    {
-      "content_hash": "b77ddba55cb44278a6a6e403106359b2dc42326bea46cc3d3bb8ee9a1aa6d22b",
-      "heading": "Python の版",
-      "position": 8,
-      "section_id": "DLID-baf8rp923ykd"
     }
   ],
   "summary": [],
