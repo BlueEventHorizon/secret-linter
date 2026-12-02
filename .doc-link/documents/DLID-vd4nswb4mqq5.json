@@ -8,7 +8,22 @@
   },
   "path": "docs/rules/plugin_claude_code_reference.md",
   "purpose": "",
-  "references": [],
+  "references": [
+    {
+      "check": {
+        "found_path": "docs/rules/plugin_claude_code_authoring_guide.md",
+        "result": "match",
+        "scope": "docs/rules"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_content_hash": "aaedba5d3886",
+      "recorded_path": "plugin_claude_code_authoring_guide.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-9nvnyeb43rdg",
+      "target_section_id": null
+    }
+  ],
   "sections": [
     {
       "content_hash": "5a42130233bd78819fba5066c54340f043e4f6c608339c6bf2f31d921ff4f7b8",
