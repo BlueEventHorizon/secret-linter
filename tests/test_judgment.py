@@ -411,6 +411,105 @@ class ReservedValueTest(unittest.TestCase):
         self.assertEqual(classify("private_ip", vocab.ip(10, 0, 0, 1))[0], CONFIRM)
 
 
+class ReservedCompanyNameTest(unittest.TestCase):
+    """会社名の予約語に法人格を付けた値。会社名として検出された値（company_hint・company_name）だけ通す。"""
+
+    COMPANY_KINDS = ("company_hint", "company_name")
+
+    def words(self):
+        return judgment.RESERVED_WORDS["company"]
+
+    def passing_values(self):
+        values = []
+        for word in self.words():
+            for form in patterns.CORPORATE_FORMS_JA:
+                values += [
+                    form + word,
+                    form + " " + word,
+                    form + "\u3000" + word,
+                    word + form,
+                ]
+            for form in patterns.CORPORATE_FORMS_EN:
+                values.append(word + " " + form)
+        return values
+
+    def test_a_reserved_company_word_with_a_corporate_form_passes(self):
+        for kind in self.COMPANY_KINDS:
+            for value in self.passing_values():
+                with self.subTest(kind=kind, value=value):
+                    self.assertEqual(
+                        classify(kind, value), (PASS, judgment.REASON_RESERVED)
+                    )
+
+    def test_one_trailing_period_is_ignored(self):
+        for form in patterns.CORPORATE_FORMS_EN:
+            value = "Example Corp " + form + "."
+            with self.subTest(value=value):
+                self.assertEqual(
+                    classify("company_hint", value), (PASS, judgment.REASON_RESERVED)
+                )
+
+    def test_the_forms_are_detected_as_a_company_hint_with_the_whole_value(self):
+        # 検出側（patterns）と同じ一覧を共有するため、英語の法人格を付けた値は全体が 1 件の company_hint になる
+        regex = patterns._COMPANY_HINT_RES[2]
+        for form in patterns.CORPORATE_FORMS_EN:
+            value = "Example Corp " + form
+            with self.subTest(value=value):
+                self.assertEqual(regex.search(value).group(0), value)
+
+    def test_other_kinds_do_not_pass(self):
+        # 人名・リソース名・他の確認の種別には効かない。法人格を付けた予約語は予約語そのものではない
+        for kind in ("person_name", "resource_name", "other_ai", "domain"):
+            with self.subTest(kind=kind):
+                self.assertEqual(
+                    classify(kind, "テスト商事株式会社"),
+                    (CONFIRM, judgment.REASON_CONFIRM_KIND),
+                )
+
+    def test_a_fail_kind_does_not_pass(self):
+        for kind in sorted(judgment.FAIL_KINDS):
+            with self.subTest(kind=kind):
+                self.assertEqual(
+                    classify(kind, "テスト商事株式会社"),
+                    (FAIL, judgment.REASON_FAIL_KIND),
+                )
+
+    def test_only_the_closed_shapes_pass(self):
+        for value in (
+            # 予約語以外の名前（法人格の表記を伴う形は組み立てる。vocab.py）
+            vocab.legal_ja("テスト商事ジャパン"),
+            vocab.legal_ja("テスト太郎"),
+            vocab.legal_en("Example", "Corp", "Japan"),
+            vocab.legal_en("Test", "Taro"),
+            # 形の違い: 後置の日本語の法人格に空白、英語の法人格に空白なし・全角空白・大文字小文字違い、前置の英語の法人格
+            "テスト商事 株式会社",
+            "Example CorpInc",
+            "Example Corp\u3000Inc",
+            "Example Corp inc",
+            "Inc " + "Example Corp",
+            "株式会社  テスト商事",
+            "株" + "式会社テスト商事" + "株" + "式会社",
+            "（株）テスト商事",
+        ):
+            for kind in self.COMPANY_KINDS:
+                with self.subTest(kind=kind, value=value):
+                    self.assertEqual(
+                        classify(kind, value), (CONFIRM, judgment.REASON_CONFIRM_KIND)
+                    )
+
+    def test_secret_name_wins(self):
+        self.assertEqual(
+            classify("company_hint", "株式会社テスト商事", secret_names=["テスト商事"]),
+            (FAIL, judgment.REASON_NAME_LIST),
+        )
+
+    def test_without_the_constants_it_is_confirm(self):
+        with vocab.no_reserved():
+            for value in vocab.VOCAB_COMPANY_NAMES_WITH_FORM:
+                with self.subTest(value=value):
+                    self.assertEqual(classify("company_hint", value)[0], CONFIRM)
+
+
 class ReservedWordTest(unittest.TestCase):
     """テスト・例示用の予約語（人名・会社名・リソース名の 9 語）。値の全体が完全に一致するものだけ通す。"""
 

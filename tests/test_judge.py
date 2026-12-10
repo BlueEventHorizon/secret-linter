@@ -263,6 +263,25 @@ class SuccessTest(JudgeTestCase):
         self.assertEqual((code, payload["class"]), (0, "confirm"))
         self.assertEqual(len(payload["confirm"]), 4)
 
+    def test_reserved_company_names_with_a_form_pass_and_confirm_without_the_constants(
+        self,
+    ):
+        candidates = [
+            pattern_candidate(f"P000{n}", "company_hint", value, line=n)
+            for n, value in enumerate(vocab.VOCAB_COMPANY_NAMES_WITH_FORM, start=1)
+        ]
+        count = len(candidates)
+        inspection_id = self.make_workspace(candidates)
+
+        code, payload = self.judge_production(inspection_id)
+        self.assertEqual(
+            (code, payload["class"], payload["pass_count"]), (0, "pass", count)
+        )
+
+        code, payload, _ = self.judge(inspection_id)
+        self.assertEqual((code, payload["class"]), (0, "confirm"))
+        self.assertEqual(len(payload["confirm"]), count)
+
     def test_no_candidates_is_pass(self):
         code, payload, _ = self.judge(self.make_workspace([]))
         self.assertEqual(

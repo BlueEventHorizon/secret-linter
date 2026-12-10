@@ -233,7 +233,22 @@ _HIGH_ENTROPY_CANDIDATE_RE = re.compile(r"[A-Za-z0-9+=_-]{40,}")
 # --- 規則 6: 形式の手がかり -----------------------------------------------------
 
 _NAME = r"[\u30A0-\u30FF\u3400-\u9FFFA-Za-z0-9&＆]{1,20}"
-_CORPORATE_JA = r"(?:株式会社|有限会社|合同会社|合資会社|合名会社)"
+#: 法人格の一覧。判定側（``judgment.py``）が、予約語に付けてよい法人格として共有する。この 1 か所だけに持つ。
+#: 日本語は前置・後置の両方、英語は後置で現れる（英語は末尾の ``.`` を除いた形で並べる）
+CORPORATE_FORMS_JA = ("株式会社", "有限会社", "合同会社", "合資会社", "合名会社")
+CORPORATE_FORMS_EN = (
+    "Co., Ltd",
+    "Co. Ltd",
+    "Co.,Ltd",
+    "Inc",
+    "Ltd",
+    "LLC",
+    "Corp",
+    "Corporation",
+    "Limited",
+    "GmbH",
+)
+_CORPORATE_JA = "(?:" + "|".join(CORPORATE_FORMS_JA) + ")"
 _COMPANY_HINT_RES = (
     re.compile(_CORPORATE_JA + "[ \u3000]?" + _NAME),
     re.compile(_NAME + r"(?:株式会社|有限会社|合同会社)"),
