@@ -66,6 +66,14 @@ VOCAB_IPS = (
 VOCAB_PERSON_NAMES = ("テスト太郎", "テスト花子", "Test Taro")
 VOCAB_COMPANY_NAMES = ("テスト商事", "ほげ商事", "Example Corp")
 VOCAB_RESOURCE_NAMES = ("example-bucket", "example-queue", "example-db")
+#: 会社名の予約語に法人格を付けた値（``company_hint`` として検出される形）。語は ``judgment.RESERVED_WORDS`` から作る
+VOCAB_COMPANY_NAMES_WITH_FORM = (
+    "株式会社テスト商事",
+    "テスト商事株式会社",
+    "テスト商事有限会社",
+    "Example Corp Inc.",
+    "Example Corp Co., Ltd.",
+)
 
 
 @contextlib.contextmanager

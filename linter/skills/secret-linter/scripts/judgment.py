@@ -12,6 +12,7 @@
 
 1. 機密の名前リストに一致する → ``fail``
 2. テスト・例示用の予約語 → ``pass``（``reserved_value``。種別に依らない。不合格の種別にも先に効く）
+   会社名の予約語に法人格を付けた形（``company_hint``・``company_name`` だけ） → ``pass``（``reserved_value``）
    ``package_name`` で、予約ドメインを逆にした形 → ``pass``（``reserved_value``）
    ``package_name`` で、同梱の許可リストの接頭辞に一致 → ``pass``（``allowlist_bundled_package``）、
    プロジェクトの許可リストの ``接頭辞.*`` の項目に一致 → ``pass``（``allowlist_project``）
@@ -61,6 +62,11 @@
 - 一覧は閉じており、値の全体が語と完全に一致するものだけが予約語である（大文字小文字・前後の文字を区別する）。
   ただし、値の末尾の ``.`` 1 つは除いて比べる（文末の ``Example Corp.`` を、会社名の検出が ``.`` を含めて拾うため）
 - 値だけで決まり、種別・置かれた場所に依存しない。先に効くのは手順 1（機密の名前リスト）だけである
+- 会社名の予約語（``company``）に法人格を付けた値も通す。形は閉じており、日本語の法人格の前置・後置
+  （前置は法人格と語の間に空白 1 つ（半角・全角）があってもよい）と、半角空白 1 つを挟んだ英語の法人格の後置だけである
+  （法人格の一覧は ``patterns.CORPORATE_FORMS_JA`` / ``CORPORATE_FORMS_EN``。検出側と共有する）。
+  通すのは会社名として検出された値（``company_hint``・``company_name``）だけで、``fail`` の種別には効かない。
+  人名・リソース名の予約語には法人格を付けられない
 
 ## リストの一致方法
 
@@ -109,6 +115,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import patterns  # noqa: E402
 import workspace  # noqa: E402
 
 FAIL = "fail"
@@ -265,6 +272,35 @@ def is_reserved_word(value):
     return any(body in words for words in RESERVED_WORDS.values())
 
 
+#: 会社名の予約語に法人格を付けた値を通す種別（会社名として検出された値だけ）
+_COMPANY_KINDS = frozenset(("company_hint", "company_name"))
+
+
+def is_reserved_company_name(value):
+    """値が、会社名の予約語に法人格を付けた形なら True。
+
+    形は次のいずれかだけである（法人格の一覧は ``patterns`` が持つ）。値の末尾の ``.`` 1 つは除いて比べる。
+
+    - 日本語の法人格 + 予約語（法人格と予約語の間に空白 1 つ（半角・全角）があってもよい）
+    - 予約語 + 日本語の法人格（間に空白を置かない）
+    - 予約語 + 半角空白 1 つ + 英語の法人格
+    """
+    body = value[:-1] if value.endswith(".") else value
+    for word in RESERVED_WORDS.get("company", ()):
+        for form in patterns.CORPORATE_FORMS_JA:
+            if body in (
+                form + word,
+                form + " " + word,
+                form + "\u3000" + word,
+                word + form,
+            ):
+                return True
+        for form in patterns.CORPORATE_FORMS_EN:
+            if body == word + " " + form:
+                return True
+    return False
+
+
 # --- 機密の名前リスト ---------------------------------------------------------
 
 
@@ -405,6 +441,8 @@ def classify(candidate, lists):
     if matches_secret_name(value, lists.secret_names):
         return FAIL, REASON_NAME_LIST
     if is_reserved_word(value):
+        return PASS, REASON_RESERVED
+    if kind in _COMPANY_KINDS and is_reserved_company_name(value):
         return PASS, REASON_RESERVED
     if kind == "package_name" and _RESERVED_PACKAGE_RE.match(value):
         return PASS, REASON_RESERVED

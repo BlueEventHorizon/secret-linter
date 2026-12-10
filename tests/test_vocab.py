@@ -47,6 +47,7 @@ GROUPS = (
     ("private_ip", vocab.VOCAB_IPS),
     ("person_name", vocab.VOCAB_PERSON_NAMES),
     ("company_name", vocab.VOCAB_COMPANY_NAMES),
+    ("company_hint", vocab.VOCAB_COMPANY_NAMES_WITH_FORM),
     ("resource_name", vocab.VOCAB_RESOURCE_NAMES),
 )
 
